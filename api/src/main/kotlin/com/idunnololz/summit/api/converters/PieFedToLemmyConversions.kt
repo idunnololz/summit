@@ -8,16 +8,20 @@ import com.idunnololz.summit.api.dto.lemmy.AdminPurgePerson
 import com.idunnololz.summit.api.dto.lemmy.AdminPurgePersonView
 import com.idunnololz.summit.api.dto.lemmy.AdminPurgePost
 import com.idunnololz.summit.api.dto.lemmy.AdminPurgePostView
+import com.idunnololz.summit.api.dto.lemmy.CommentAggregates as LemmyCommentAggregates
 import com.idunnololz.summit.api.dto.lemmy.CommentReplyView
 import com.idunnololz.summit.api.dto.lemmy.CommentReport
 import com.idunnololz.summit.api.dto.lemmy.CommentReportView
 import com.idunnololz.summit.api.dto.lemmy.CommentResponse
 import com.idunnololz.summit.api.dto.lemmy.CommentView
 import com.idunnololz.summit.api.dto.lemmy.CommunityAggregates
+import com.idunnololz.summit.api.dto.lemmy.CommunityBlockView as LemmyCommunityBlockView
+import com.idunnololz.summit.api.dto.lemmy.CommunityFollowerView as LemmyCommunityFollowerView
 import com.idunnololz.summit.api.dto.lemmy.CommunityModeratorView
 import com.idunnololz.summit.api.dto.lemmy.CommunityResponse
 import com.idunnololz.summit.api.dto.lemmy.GetPersonMentionsResponse
 import com.idunnololz.summit.api.dto.lemmy.GetRepliesResponse
+import com.idunnololz.summit.api.dto.lemmy.InstanceBlockView as LemmyInstanceBlockView
 import com.idunnololz.summit.api.dto.lemmy.ListingType
 import com.idunnololz.summit.api.dto.lemmy.LoginResponse
 import com.idunnololz.summit.api.dto.lemmy.ModAdd
@@ -42,6 +46,8 @@ import com.idunnololz.summit.api.dto.lemmy.ModRemovePost
 import com.idunnololz.summit.api.dto.lemmy.ModRemovePostView
 import com.idunnololz.summit.api.dto.lemmy.ModTransferCommunity
 import com.idunnololz.summit.api.dto.lemmy.ModTransferCommunityView
+import com.idunnololz.summit.api.dto.lemmy.PersonAggregates as LemmyPersonAggregates
+import com.idunnololz.summit.api.dto.lemmy.PersonBlockView as LemmyPersonBlockView
 import com.idunnololz.summit.api.dto.lemmy.PersonMention
 import com.idunnololz.summit.api.dto.lemmy.PersonMentionView
 import com.idunnololz.summit.api.dto.lemmy.PersonView
@@ -50,19 +56,35 @@ import com.idunnololz.summit.api.dto.lemmy.PostReportView
 import com.idunnololz.summit.api.dto.lemmy.PostResponse
 import com.idunnololz.summit.api.dto.lemmy.PostView
 import com.idunnololz.summit.api.dto.lemmy.PrivateMessage
+import com.idunnololz.summit.api.dto.lemmy.PrivateMessageReport as LemmyPrivateMessageReport
 import com.idunnololz.summit.api.dto.lemmy.PrivateMessageReportView
 import com.idunnololz.summit.api.dto.lemmy.PrivateMessageView
 import com.idunnololz.summit.api.dto.lemmy.SearchType
 import com.idunnololz.summit.api.dto.lemmy.SortType
 import com.idunnololz.summit.api.dto.lemmy.SubscribedType
 import com.idunnololz.summit.api.dto.lemmy.VoteView
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgeComment as PieFedAdminPurgeComment
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommentView as PieFedAdminPurgeCommentView
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommunity as PieFedAdminPurgeCommunity
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommunityView as PieFedAdminPurgeCommunityView
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgePerson as PieFedAdminPurgePerson
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgePersonView as PieFedAdminPurgePersonView
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgePost as PieFedAdminPurgePost
+import com.idunnololz.summit.api.dto.piefed.models.AdminPurgePostView as PieFedAdminPurgePostView
 import com.idunnololz.summit.api.dto.piefed.models.Comment
 import com.idunnololz.summit.api.dto.piefed.models.CommentAggregates
 import com.idunnololz.summit.api.dto.piefed.models.CommentLikeView
 import com.idunnololz.summit.api.dto.piefed.models.CommentReply
+import com.idunnololz.summit.api.dto.piefed.models.CommentReplyView as PieFedCommentReplyView
+import com.idunnololz.summit.api.dto.piefed.models.CommentReport as PieFedCommentReport
+import com.idunnololz.summit.api.dto.piefed.models.CommentReportView as PieFedCommentReportView
+import com.idunnololz.summit.api.dto.piefed.models.CommentView as PieFedCommentView
 import com.idunnololz.summit.api.dto.piefed.models.Community
+import com.idunnololz.summit.api.dto.piefed.models.CommunityAggregates as PieFedCommunityAggregates
 import com.idunnololz.summit.api.dto.piefed.models.CommunityBlockView
 import com.idunnololz.summit.api.dto.piefed.models.CommunityFollowerView
+import com.idunnololz.summit.api.dto.piefed.models.CommunityModeratorView as PieFedCommunityModeratorView
+import com.idunnololz.summit.api.dto.piefed.models.CommunityResponse as PieFedCommunityResponse
 import com.idunnololz.summit.api.dto.piefed.models.CommunityView
 import com.idunnololz.summit.api.dto.piefed.models.Instance
 import com.idunnololz.summit.api.dto.piefed.models.InstanceBlockView
@@ -71,6 +93,23 @@ import com.idunnololz.summit.api.dto.piefed.models.ListCommentLikesResponse
 import com.idunnololz.summit.api.dto.piefed.models.ListPostLikesResponse
 import com.idunnololz.summit.api.dto.piefed.models.LocalUser
 import com.idunnololz.summit.api.dto.piefed.models.LocalUserView
+import com.idunnololz.summit.api.dto.piefed.models.ModAddCommunity as PieFedModAddCommunity
+import com.idunnololz.summit.api.dto.piefed.models.ModAddCommunityView as PieFedModAddCommunityView
+import com.idunnololz.summit.api.dto.piefed.models.ModBanFromCommunity as PieFedModBanFromCommunity
+import com.idunnololz.summit.api.dto.piefed.models.ModBanFromCommunityView as PieFedModBanFromCommunityView
+import com.idunnololz.summit.api.dto.piefed.models.ModFeaturePost as PieFedModFeaturePost
+import com.idunnololz.summit.api.dto.piefed.models.ModFeaturePostView as PieFedModFeaturePostView
+import com.idunnololz.summit.api.dto.piefed.models.ModHideCommunity as PieFedModHideCommunity
+import com.idunnololz.summit.api.dto.piefed.models.ModHideCommunityView as PieFedModHideCommunityView
+import com.idunnololz.summit.api.dto.piefed.models.ModLockPostView as PieFedModLockPostView
+import com.idunnololz.summit.api.dto.piefed.models.ModRemoveComment as PieFedModRemoveComment
+import com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommentView as PieFedModRemoveCommentView
+import com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunity as PieFedModRemoveCommunity
+import com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunityView as PieFedModRemoveCommunityView
+import com.idunnololz.summit.api.dto.piefed.models.ModRemovePost as PieFedModRemovePost
+import com.idunnololz.summit.api.dto.piefed.models.ModRemovePostView as PieFedModRemovePostView
+import com.idunnololz.summit.api.dto.piefed.models.ModTransferCommunity as PieFedModTransferCommunity
+import com.idunnololz.summit.api.dto.piefed.models.ModTransferCommunityView as PieFedTransferCommunityView
 import com.idunnololz.summit.api.dto.piefed.models.MyUserInfo
 import com.idunnololz.summit.api.dto.piefed.models.Person
 import com.idunnololz.summit.api.dto.piefed.models.PersonAggregates
@@ -78,10 +117,19 @@ import com.idunnololz.summit.api.dto.piefed.models.PersonBlockView
 import com.idunnololz.summit.api.dto.piefed.models.Post
 import com.idunnololz.summit.api.dto.piefed.models.PostAggregates
 import com.idunnololz.summit.api.dto.piefed.models.PostLikeView
+import com.idunnololz.summit.api.dto.piefed.models.PostReportView as PieFedPostReportView
+import com.idunnololz.summit.api.dto.piefed.models.PostView as PieFedPostView
+import com.idunnololz.summit.api.dto.piefed.models.PrivateMessage as PieFedPrivateMessage
 import com.idunnololz.summit.api.dto.piefed.models.PrivateMessageReport
+import com.idunnololz.summit.api.dto.piefed.models.PrivateMessageReportView as PieFedPrivateMessageReportView
+import com.idunnololz.summit.api.dto.piefed.models.PrivateMessageView as PieFedPrivateMessageView
 import com.idunnololz.summit.api.dto.piefed.models.SearchResponse
 import com.idunnololz.summit.api.dto.piefed.models.Site
+import com.idunnololz.summit.api.dto.piefed.models.UserLoginResponse as PieFedUserLoginResponse
+import com.idunnololz.summit.api.dto.piefed.models.UserMarkAllReadResponse as PieFedUserMarkAllReadResponse
+import com.idunnololz.summit.api.dto.piefed.models.UserMentionsResponse as PieFedUserMentionsResponse
 import com.idunnololz.summit.api.dto.piefed.models.UserRegistration
+import com.idunnololz.summit.api.dto.piefed.models.UserRepliesResponse as PieFedUserRepliesResponse
 import com.idunnololz.summit.api.local.UserRegistrationApplication
 
 internal fun com.idunnololz.summit.api.dto.piefed.models.PersonView.toPersonView(): PersonView =
@@ -112,29 +160,27 @@ private fun Person.toPerson(): com.idunnololz.summit.api.dto.lemmy.Person =
     pronouns = extraFields?.firstOrNull { it.label.equals("pronouns", ignoreCase = true) }?.text,
   )
 
-private fun PersonAggregates.toPersonAggregates(): com.idunnololz.summit.api.dto.lemmy.PersonAggregates =
-  com.idunnololz.summit.api.dto.lemmy.PersonAggregates(
-    id = this.personId,
-    person_id = this.personId.toLong(),
-    post_count = this.postCount,
-    comment_count = this.commentCount,
-  )
+private fun PersonAggregates.toPersonAggregates(): LemmyPersonAggregates = LemmyPersonAggregates(
+  id = this.personId,
+  person_id = this.personId.toLong(),
+  post_count = this.postCount,
+  comment_count = this.commentCount,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentView.toCommentView(): CommentView =
-  CommentView(
-    comment = this.comment.toComment(),
-    creator = this.creator.toPerson(),
-    post = this.post.toPost(),
-    community = this.community.toCommunity(),
-    counts = this.counts.toCommentAggregates(),
-    creator_banned_from_community = this.creatorBannedFromCommunity,
-    creator_is_moderator = this.creatorIsModerator,
-    creator_is_admin = this.creatorIsAdmin,
-    subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
-    saved = this.saved,
-    creator_blocked = this.creatorBlocked,
-    my_vote = this.myVote,
-  )
+internal fun PieFedCommentView.toCommentView(): CommentView = CommentView(
+  comment = this.comment.toComment(),
+  creator = this.creator.toPerson(),
+  post = this.post.toPost(),
+  community = this.community.toCommunity(),
+  counts = this.counts.toCommentAggregates(),
+  creator_banned_from_community = this.creatorBannedFromCommunity,
+  creator_is_moderator = this.creatorIsModerator,
+  creator_is_admin = this.creatorIsAdmin,
+  subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
+  saved = this.saved,
+  creator_blocked = this.creatorBlocked,
+  my_vote = this.myVote,
+)
 
 internal fun Comment.toComment(): com.idunnololz.summit.api.dto.lemmy.Comment =
   com.idunnololz.summit.api.dto.lemmy.Comment(
@@ -173,33 +219,29 @@ internal fun Community.toCommunity(): com.idunnololz.summit.api.dto.lemmy.Commun
     instance_id = this.instanceId,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PostView.Subscribed.toSubscribedType() =
-  when (this) {
-    com.idunnololz.summit.api.dto.piefed.models.PostView.Subscribed.Subscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Subscribed
-    com.idunnololz.summit.api.dto.piefed.models.PostView.Subscribed.NotSubscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.NotSubscribed
-    com.idunnololz.summit.api.dto.piefed.models.PostView.Subscribed.Pending -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Pending
-  }
+internal fun PieFedPostView.Subscribed.toSubscribedType() = when (this) {
+  PieFedPostView.Subscribed.Subscribed -> SubscribedType.Subscribed
+  PieFedPostView.Subscribed.NotSubscribed -> SubscribedType.NotSubscribed
+  PieFedPostView.Subscribed.Pending -> SubscribedType.Pending
+}
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentView.Subscribed.toSubscribedType() =
-  when (this) {
-    com.idunnololz.summit.api.dto.piefed.models.CommentView.Subscribed.Subscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Subscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommentView.Subscribed.NotSubscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.NotSubscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommentView.Subscribed.Pending -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Pending
-  }
+internal fun PieFedCommentView.Subscribed.toSubscribedType() = when (this) {
+  PieFedCommentView.Subscribed.Subscribed -> SubscribedType.Subscribed
+  PieFedCommentView.Subscribed.NotSubscribed -> SubscribedType.NotSubscribed
+  PieFedCommentView.Subscribed.Pending -> SubscribedType.Pending
+}
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommunityView.Subscribed.toSubscribedType() =
-  when (this) {
-    com.idunnololz.summit.api.dto.piefed.models.CommunityView.Subscribed.Subscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Subscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommunityView.Subscribed.NotSubscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.NotSubscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommunityView.Subscribed.Pending -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Pending
-  }
+internal fun CommunityView.Subscribed.toSubscribedType() = when (this) {
+  CommunityView.Subscribed.Subscribed -> SubscribedType.Subscribed
+  CommunityView.Subscribed.NotSubscribed -> SubscribedType.NotSubscribed
+  CommunityView.Subscribed.Pending -> SubscribedType.Pending
+}
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.Subscribed.toSubscribedType() =
-  when (this) {
-    com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.Subscribed.Subscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Subscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.Subscribed.NotSubscribed -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.NotSubscribed
-    com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.Subscribed.Pending -> com.idunnololz.summit.api.dto.lemmy.SubscribedType.Pending
-  }
+internal fun PieFedCommentReplyView.Subscribed.toSubscribedType() = when (this) {
+  PieFedCommentReplyView.Subscribed.Subscribed -> SubscribedType.Subscribed
+  PieFedCommentReplyView.Subscribed.NotSubscribed -> SubscribedType.NotSubscribed
+  PieFedCommentReplyView.Subscribed.Pending -> SubscribedType.Pending
+}
 
 internal fun Post.toPost(): com.idunnololz.summit.api.dto.lemmy.Post =
   com.idunnololz.summit.api.dto.lemmy.Post(
@@ -232,8 +274,8 @@ internal fun Post.toPost(): com.idunnololz.summit.api.dto.lemmy.Post =
     alt_text = this.altText,
   )
 
-internal fun CommentAggregates.toCommentAggregates(): com.idunnololz.summit.api.dto.lemmy.CommentAggregates =
-  com.idunnololz.summit.api.dto.lemmy.CommentAggregates(
+internal fun CommentAggregates.toCommentAggregates(): LemmyCommentAggregates =
+  LemmyCommentAggregates(
     id = this.commentId,
     comment_id = this.commentId,
     score = this.score,
@@ -243,7 +285,7 @@ internal fun CommentAggregates.toCommentAggregates(): com.idunnololz.summit.api.
     child_count = this.childCount,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PostView.toPostView(): PostView = PostView(
+internal fun PieFedPostView.toPostView(): PostView = PostView(
   post = this.post.toPost(),
   creator = this.creator.toPerson(),
   community = this.community.toCommunity(),
@@ -278,11 +320,10 @@ internal fun PostAggregates.toPostAggregates(): com.idunnololz.summit.api.dto.le
     controversy_rank = null,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommunityModeratorView.toCommunityModeratorView() =
-  CommunityModeratorView(
-    community = this.community.toCommunity(),
-    moderator = this.moderator.toPerson(),
-  )
+internal fun PieFedCommunityModeratorView.toCommunityModeratorView() = CommunityModeratorView(
+  community = this.community.toCommunity(),
+  moderator = this.moderator.toPerson(),
+)
 
 internal fun Site.toSite(): com.idunnololz.summit.api.dto.lemmy.Site =
   com.idunnololz.summit.api.dto.lemmy.Site(
@@ -313,26 +354,25 @@ internal fun MyUserInfo.toMyUserInfo(): com.idunnololz.summit.api.dto.lemmy.MyUs
     discussion_languages = this.discussionLanguages.mapNotNull { it.id },
   )
 
-internal fun CommunityFollowerView.toCommunityFollowerView(): com.idunnololz.summit.api.dto.lemmy.CommunityFollowerView =
-  com.idunnololz.summit.api.dto.lemmy.CommunityFollowerView(
+internal fun CommunityFollowerView.toCommunityFollowerView(): LemmyCommunityFollowerView =
+  LemmyCommunityFollowerView(
     community = this.community.toCommunity(),
     follower = this.follower.toPerson(),
   )
 
-internal fun CommunityBlockView.toCommunityBlockView(): com.idunnololz.summit.api.dto.lemmy.CommunityBlockView =
-  com.idunnololz.summit.api.dto.lemmy.CommunityBlockView(
+internal fun CommunityBlockView.toCommunityBlockView(): LemmyCommunityBlockView =
+  LemmyCommunityBlockView(
     person = this.person!!.toPerson(),
     community = this.community!!.toCommunity(),
   )
 
-internal fun PersonBlockView.toPersonBlockView(): com.idunnololz.summit.api.dto.lemmy.PersonBlockView =
-  com.idunnololz.summit.api.dto.lemmy.PersonBlockView(
-    person = this.person.toPerson(),
-    target = this.target.toPerson(),
-  )
+internal fun PersonBlockView.toPersonBlockView(): LemmyPersonBlockView = LemmyPersonBlockView(
+  person = this.person.toPerson(),
+  target = this.target.toPerson(),
+)
 
-internal fun InstanceBlockView.toInstanceBlockView(): com.idunnololz.summit.api.dto.lemmy.InstanceBlockView =
-  com.idunnololz.summit.api.dto.lemmy.InstanceBlockView(
+internal fun InstanceBlockView.toInstanceBlockView(): LemmyInstanceBlockView =
+  LemmyInstanceBlockView(
     person = this.person.toPerson(),
     instance = this.instance.toInstance(),
     site = null,
@@ -408,15 +448,14 @@ internal fun LocalUser.DefaultSortType.toSortType(): com.idunnololz.summit.api.d
     LocalUser.DefaultSortType.OldFederated -> SortType.Active
   }
 
-internal fun LocalUser.DefaultListingType.toListingType(): com.idunnololz.summit.api.dto.lemmy.ListingType =
-  when (this) {
-    LocalUser.DefaultListingType.All -> ListingType.All
-    LocalUser.DefaultListingType.Local -> ListingType.Local
-    LocalUser.DefaultListingType.Subscribed -> ListingType.Subscribed
-    LocalUser.DefaultListingType.Popular -> ListingType.All
-    LocalUser.DefaultListingType.ModeratorView -> ListingType.ModeratorView
-    LocalUser.DefaultListingType.Moderating -> ListingType.ModeratorView
-  }
+internal fun LocalUser.DefaultListingType.toListingType(): ListingType = when (this) {
+  LocalUser.DefaultListingType.All -> ListingType.All
+  LocalUser.DefaultListingType.Local -> ListingType.Local
+  LocalUser.DefaultListingType.Subscribed -> ListingType.Subscribed
+  LocalUser.DefaultListingType.Popular -> ListingType.All
+  LocalUser.DefaultListingType.ModeratorView -> ListingType.ModeratorView
+  LocalUser.DefaultListingType.Moderating -> ListingType.ModeratorView
+}
 
 internal fun CommunityView.toCommunityView(): com.idunnololz.summit.api.dto.lemmy.CommunityView =
   com.idunnololz.summit.api.dto.lemmy.CommunityView(
@@ -426,7 +465,7 @@ internal fun CommunityView.toCommunityView(): com.idunnololz.summit.api.dto.lemm
     counts = this.counts.toCommunityAggregates(),
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommunityAggregates.toCommunityAggregates(): CommunityAggregates =
+internal fun PieFedCommunityAggregates.toCommunityAggregates(): CommunityAggregates =
   CommunityAggregates(
     id = this.id,
     community_id = this.id,
@@ -453,49 +492,46 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.GetCommentResponse.toCo
     null,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.UserLoginResponse.toLoginResponse(): LoginResponse =
-  LoginResponse(
-    jwt = this.jwt,
-    registration_created = false,
-    verify_email_sent = false,
-  )
+internal fun PieFedUserLoginResponse.toLoginResponse(): LoginResponse = LoginResponse(
+  jwt = this.jwt,
+  registration_created = false,
+  verify_email_sent = false,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommunityResponse.toCommunityResponse(): CommunityResponse =
-  CommunityResponse(
-    community_view = this.communityView.toCommunityView(),
-    discussion_languages = this.discussionLanguages,
-  )
+internal fun PieFedCommunityResponse.toCommunityResponse(): CommunityResponse = CommunityResponse(
+  community_view = this.communityView.toCommunityView(),
+  discussion_languages = this.discussionLanguages,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.UserRepliesResponse.toGetRepliesResponse(): GetRepliesResponse =
+internal fun PieFedUserRepliesResponse.toGetRepliesResponse(): GetRepliesResponse =
   GetRepliesResponse(
     replies = this.replies.map { it.toCommentReplyView() },
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.UserMarkAllReadResponse.toGetRepliesResponse(): GetRepliesResponse =
+internal fun PieFedUserMarkAllReadResponse.toGetRepliesResponse(): GetRepliesResponse =
   GetRepliesResponse(
     replies = this.replies.map { it.toCommentReplyView() },
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.UserMentionsResponse.toGetPersonMentionsResponse(): GetPersonMentionsResponse =
+internal fun PieFedUserMentionsResponse.toGetPersonMentionsResponse(): GetPersonMentionsResponse =
   GetPersonMentionsResponse(
     mentions = this.replies.map { it.toPersonMentionView() },
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.toCommentReplyView(): CommentReplyView =
-  CommentReplyView(
-    comment_reply = this.commentReply.toCommentReply(),
-    comment = this.comment.toComment(),
-    creator = this.creator.toPerson(),
-    post = this.post.toPost(),
-    community = this.community.toCommunity(),
-    recipient = this.recipient.toPerson(),
-    counts = this.counts.toCommentAggregates(),
-    creator_banned_from_community = this.creatorBannedFromCommunity,
-    subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
-    saved = this.saved,
-    creator_blocked = this.creatorBlocked,
-    my_vote = this.myVote,
-  )
+internal fun PieFedCommentReplyView.toCommentReplyView(): CommentReplyView = CommentReplyView(
+  comment_reply = this.commentReply.toCommentReply(),
+  comment = this.comment.toComment(),
+  creator = this.creator.toPerson(),
+  post = this.post.toPost(),
+  community = this.community.toCommunity(),
+  recipient = this.recipient.toPerson(),
+  counts = this.counts.toCommentAggregates(),
+  creator_banned_from_community = this.creatorBannedFromCommunity,
+  subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
+  saved = this.saved,
+  creator_blocked = this.creatorBlocked,
+  my_vote = this.myVote,
+)
 
 internal fun CommentReply.toCommentReply(): com.idunnololz.summit.api.dto.lemmy.CommentReply =
   com.idunnololz.summit.api.dto.lemmy.CommentReply(
@@ -506,21 +542,20 @@ internal fun CommentReply.toCommentReply(): com.idunnololz.summit.api.dto.lemmy.
     published = this.published,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentReplyView.toPersonMentionView(): PersonMentionView =
-  PersonMentionView(
-    person_mention = this.commentReply.toPersonMention(),
-    comment = this.comment.toComment(),
-    creator = this.creator.toPerson(),
-    post = this.post.toPost(),
-    community = this.community.toCommunity(),
-    recipient = this.recipient.toPerson(),
-    counts = this.counts.toCommentAggregates(),
-    creator_banned_from_community = this.creatorBannedFromCommunity,
-    subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
-    saved = this.saved,
-    creator_blocked = this.creatorBlocked,
-    my_vote = this.myVote,
-  )
+internal fun PieFedCommentReplyView.toPersonMentionView(): PersonMentionView = PersonMentionView(
+  person_mention = this.commentReply.toPersonMention(),
+  comment = this.comment.toComment(),
+  creator = this.creator.toPerson(),
+  post = this.post.toPost(),
+  community = this.community.toCommunity(),
+  recipient = this.recipient.toPerson(),
+  counts = this.counts.toCommentAggregates(),
+  creator_banned_from_community = this.creatorBannedFromCommunity,
+  subscribed = this.subscribed?.toSubscribedType() ?: SubscribedType.NotSubscribed,
+  saved = this.saved,
+  creator_blocked = this.creatorBlocked,
+  my_vote = this.myVote,
+)
 
 internal fun CommentReply.toPersonMention(): PersonMention = PersonMention(
   id = this.id,
@@ -530,23 +565,22 @@ internal fun CommentReply.toPersonMention(): PersonMention = PersonMention(
   published = this.published,
 )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.SearchResponse.Type.toSearchType(): SearchType =
-  when (this) {
-    SearchResponse.Type.Communities -> SearchType.Communities
-    SearchResponse.Type.Posts -> SearchType.Posts
-    SearchResponse.Type.Users -> SearchType.Users
-    SearchResponse.Type.Url -> SearchType.Url
-    SearchResponse.Type.Comments -> SearchType.Comments
-  }
+internal fun SearchResponse.Type.toSearchType(): SearchType = when (this) {
+  SearchResponse.Type.Communities -> SearchType.Communities
+  SearchResponse.Type.Posts -> SearchType.Posts
+  SearchResponse.Type.Users -> SearchType.Users
+  SearchResponse.Type.Url -> SearchType.Url
+  SearchResponse.Type.Comments -> SearchType.Comments
+}
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PrivateMessageView.toPrivateMessageView(): PrivateMessageView =
+internal fun PieFedPrivateMessageView.toPrivateMessageView(): PrivateMessageView =
   PrivateMessageView(
     this.privateMessage.toPrivateMessage(),
     this.creator.toPerson(),
     this.recipient.toPerson(),
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PrivateMessageReportView.toPrivateMessageReports(): PrivateMessageReportView? {
+internal fun PieFedPrivateMessageReportView.toPrivateMessageReports(): PrivateMessageReportView? {
   return PrivateMessageReportView(
     private_message_report = privateMessageReport?.toPrivateMessageReport() ?: return null,
     private_message = privateMessage?.toPrivateMessage() ?: return null,
@@ -555,8 +589,8 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.PrivateMessageReportVie
   )
 }
 
-internal fun PrivateMessageReport.toPrivateMessageReport(): com.idunnololz.summit.api.dto.lemmy.PrivateMessageReport =
-  com.idunnololz.summit.api.dto.lemmy.PrivateMessageReport(
+internal fun PrivateMessageReport.toPrivateMessageReport(): LemmyPrivateMessageReport =
+  LemmyPrivateMessageReport(
     id = id,
     creator_id = creatorId.toLong(),
     private_message_id = privateMessageId,
@@ -567,59 +601,55 @@ internal fun PrivateMessageReport.toPrivateMessageReport(): com.idunnololz.summi
     published = published,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PrivateMessage.toPrivateMessage(): PrivateMessage =
-  PrivateMessage(
-    id = this.id,
-    creator_id = this.creatorId.toLong(),
-    recipient_id = this.recipientId.toLong(),
-    content = this.content,
-    deleted = this.deleted,
-    read = this.read,
-    published = this.published,
-    updated = null,
-    ap_id = this.apId,
-    local = this.local,
-  )
+internal fun PieFedPrivateMessage.toPrivateMessage(): PrivateMessage = PrivateMessage(
+  id = this.id,
+  creator_id = this.creatorId.toLong(),
+  recipient_id = this.recipientId.toLong(),
+  content = this.content,
+  deleted = this.deleted,
+  read = this.read,
+  published = this.published,
+  updated = null,
+  ap_id = this.apId,
+  local = this.local,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentReportView.toCommentReportView(): CommentReportView =
-  CommentReportView(
-    comment_report = this.commentReport.toCommentReport(),
-    comment = this.comment.toComment(),
-    post = this.post.toPost(),
-    community = this.community.toCommunity(),
-    creator = this.creator.toPerson(),
-    comment_creator = this.commentCreator.toPerson(),
-    counts = this.counts.toCommentAggregates(),
-    creator_banned_from_community = this.creatorBannedFromCommunity,
-    my_vote = this.myVote,
-    resolver = null,
-  )
+internal fun PieFedCommentReportView.toCommentReportView(): CommentReportView = CommentReportView(
+  comment_report = this.commentReport.toCommentReport(),
+  comment = this.comment.toComment(),
+  post = this.post.toPost(),
+  community = this.community.toCommunity(),
+  creator = this.creator.toPerson(),
+  comment_creator = this.commentCreator.toPerson(),
+  counts = this.counts.toCommentAggregates(),
+  creator_banned_from_community = this.creatorBannedFromCommunity,
+  my_vote = this.myVote,
+  resolver = null,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.CommentReport.toCommentReport(): CommentReport =
-  CommentReport(
-    id = this.id,
-    creator_id = this.creatorId.toLong(),
-    comment_id = this.commentId,
-    original_comment_text = this.originalCommentText,
-    reason = this.reason,
-    resolved = this.resolved,
-    resolver_id = null,
-    published = this.published,
-    updated = this.updated,
-  )
+internal fun PieFedCommentReport.toCommentReport(): CommentReport = CommentReport(
+  id = this.id,
+  creator_id = this.creatorId.toLong(),
+  comment_id = this.commentId,
+  original_comment_text = this.originalCommentText,
+  reason = this.reason,
+  resolved = this.resolved,
+  resolver_id = null,
+  published = this.published,
+  updated = this.updated,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.PostReportView.toPostReportView(): PostReportView =
-  PostReportView(
-    post_report = this.postReport.toPostReport(),
-    post = this.post.toPost(),
-    community = this.community.toCommunity(),
-    creator = this.creator.toPerson(),
-    post_creator = this.postCreator.toPerson(),
-    creator_banned_from_community = this.creatorBannedFromCommunity,
-    my_vote = null,
-    counts = this.counts.toPostAggregates(),
-    resolver = null,
-  )
+internal fun PieFedPostReportView.toPostReportView(): PostReportView = PostReportView(
+  post_report = this.postReport.toPostReport(),
+  post = this.post.toPost(),
+  community = this.community.toCommunity(),
+  creator = this.creator.toPerson(),
+  post_creator = this.postCreator.toPerson(),
+  creator_banned_from_community = this.creatorBannedFromCommunity,
+  my_vote = null,
+  counts = this.counts.toPostAggregates(),
+  resolver = null,
+)
 
 internal fun com.idunnololz.summit.api.dto.piefed.models.PostReport.toPostReport(): PostReport =
   PostReport(
@@ -636,7 +666,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.PostReport.toPostReport
     updated = null,
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemovePostView.toModRemovePostView(): ModRemovePostView? {
+internal fun PieFedModRemovePostView.toModRemovePostView(): ModRemovePostView? {
   return ModRemovePostView(
     mod_remove_post = modRemovePost.toModRemovePost() ?: return null,
     moderator = moderator?.toPerson(),
@@ -645,7 +675,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemovePostView.toMod
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemovePost.toModRemovePost(): ModRemovePost? {
+internal fun PieFedModRemovePost.toModRemovePost(): ModRemovePost? {
   return ModRemovePost(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -656,7 +686,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemovePost.toModRemo
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModLockPostView.toModLockPostView(): ModLockPostView? {
+internal fun PieFedModLockPostView.toModLockPostView(): ModLockPostView? {
   return ModLockPostView(
     mod_lock_post = modLockPost.toModLockPost() ?: return null,
     moderator = moderator?.toPerson(),
@@ -675,7 +705,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModLockPost.toModLockPo
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModFeaturePostView.toModFeaturePostView(): ModFeaturePostView? {
+internal fun PieFedModFeaturePostView.toModFeaturePostView(): ModFeaturePostView? {
   return ModFeaturePostView(
     mod_feature_post = modFeaturePost.toModFeaturePost() ?: return null,
     moderator = moderator?.toPerson(),
@@ -684,7 +714,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModFeaturePostView.toMo
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModFeaturePost.toModFeaturePost(): ModFeaturePost? {
+internal fun PieFedModFeaturePost.toModFeaturePost(): ModFeaturePost? {
   return ModFeaturePost(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -695,7 +725,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModFeaturePost.toModFea
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommentView.toModRemoveCommentView(): ModRemoveCommentView? {
+internal fun PieFedModRemoveCommentView.toModRemoveCommentView(): ModRemoveCommentView? {
   return ModRemoveCommentView(
     mod_remove_comment = modRemoveComment.toModRemoveComment() ?: return null,
     moderator = moderator?.toPerson(),
@@ -706,7 +736,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommentView.to
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveComment.toModRemoveComment(): ModRemoveComment? {
+internal fun PieFedModRemoveComment.toModRemoveComment(): ModRemoveComment? {
   return ModRemoveComment(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -717,7 +747,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveComment.toModR
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunityView.toModRemoveCommunityView(): ModRemoveCommunityView? {
+internal fun PieFedModRemoveCommunityView.toModRemoveCommunityView(): ModRemoveCommunityView? {
   return ModRemoveCommunityView(
     mod_remove_community = modRemoveCommunity.toModRemoveCommunity() ?: return null,
     moderator = moderator?.toPerson(),
@@ -725,7 +755,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunityView.
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunity.toModRemoveCommunity(): ModRemoveCommunity? {
+internal fun PieFedModRemoveCommunity.toModRemoveCommunity(): ModRemoveCommunity? {
   return ModRemoveCommunity(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -737,7 +767,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemoveCommunity.toMo
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModBanFromCommunityView.toModBanFromCommunityView(): ModBanFromCommunityView? {
+internal fun PieFedModBanFromCommunityView.toModBanFromCommunityView(): ModBanFromCommunityView? {
   return ModBanFromCommunityView(
     mod_ban_from_community = modBanFromCommunity.toModBanFromCommunity() ?: return null,
     moderator = moderator?.toPerson(),
@@ -746,7 +776,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModBanFromCommunityView
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModBanFromCommunity.toModBanFromCommunity(): ModBanFromCommunity? {
+internal fun PieFedModBanFromCommunity.toModBanFromCommunity(): ModBanFromCommunity? {
   return ModBanFromCommunity(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -779,7 +809,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModBan.toModBan(): ModB
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModAddCommunityView.toModAddCommunityView(): ModAddCommunityView? {
+internal fun PieFedModAddCommunityView.toModAddCommunityView(): ModAddCommunityView? {
   return ModAddCommunityView(
     mod_add_community = modAddCommunity.toModAddCommunity() ?: return null,
     moderator = moderator?.toPerson(),
@@ -788,7 +818,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModAddCommunityView.toM
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModAddCommunity.toModAddCommunity(): ModAddCommunity? {
+internal fun PieFedModAddCommunity.toModAddCommunity(): ModAddCommunity? {
   return ModAddCommunity(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -799,7 +829,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModAddCommunity.toModAd
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModTransferCommunityView.toModTransferCommunityView(): ModTransferCommunityView? {
+internal fun PieFedTransferCommunityView.toModTransferCommunityView(): ModTransferCommunityView? {
   return ModTransferCommunityView(
     mod_transfer_community = modTransferCommunity.toModTransferCommunity() ?: return null,
     moderator = moderator?.toPerson(),
@@ -808,7 +838,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModTransferCommunityVie
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModTransferCommunity.toModTransferCommunity(): ModTransferCommunity? {
+internal fun PieFedModTransferCommunity.toModTransferCommunity(): ModTransferCommunity? {
   return ModTransferCommunity(
     id = id,
     mod_person_id = modPersonId?.toLong() ?: return null,
@@ -836,36 +866,34 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModAdd.toModAdd(): ModA
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePersonView.toAdminPurgePersonView(): AdminPurgePersonView? {
+internal fun PieFedAdminPurgePersonView.toAdminPurgePersonView(): AdminPurgePersonView? {
   return AdminPurgePersonView(
     admin_purge_person = adminPurgePerson.toAdminPurgePerson() ?: return null,
     admin = admin?.toPerson(),
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePerson.toAdminPurgePerson(): AdminPurgePerson? =
-  AdminPurgePerson(
-    id = id,
-    admin_person_id = adminPersonId.toLong(),
-    reason = reason,
-    when_ = `when`,
-  )
+internal fun PieFedAdminPurgePerson.toAdminPurgePerson(): AdminPurgePerson? = AdminPurgePerson(
+  id = id,
+  admin_person_id = adminPersonId.toLong(),
+  reason = reason,
+  when_ = `when`,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommunityView.toAdminPurgeCommunityView(): AdminPurgeCommunityView =
+internal fun PieFedAdminPurgeCommunityView.toAdminPurgeCommunityView(): AdminPurgeCommunityView =
   AdminPurgeCommunityView(
     admin_purge_community = adminPurgeCommunity.toAdminPurgeCommunity(),
     admin = admin?.toPerson(),
   )
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommunity.toAdminPurgeCommunity() =
-  AdminPurgeCommunity(
-    id = id,
-    admin_person_id = adminPersonId.toLong(),
-    reason = reason,
-    when_ = `when`,
-  )
+internal fun PieFedAdminPurgeCommunity.toAdminPurgeCommunity() = AdminPurgeCommunity(
+  id = id,
+  admin_person_id = adminPersonId.toLong(),
+  reason = reason,
+  when_ = `when`,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePostView.toAdminPurgePostView(): AdminPurgePostView? {
+internal fun PieFedAdminPurgePostView.toAdminPurgePostView(): AdminPurgePostView? {
   return AdminPurgePostView(
     admin_purge_post = adminPurgePost.toAdminPurgePost() ?: return null,
     community = community.toCommunity(),
@@ -873,7 +901,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePostView.toAd
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePost.toAdminPurgePost(): AdminPurgePost? {
+internal fun PieFedAdminPurgePost.toAdminPurgePost(): AdminPurgePost? {
   return AdminPurgePost(
     id = id,
     admin_person_id = adminPersonId.toLong(),
@@ -883,7 +911,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgePost.toAdminP
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommentView.toAdminPurgeCommentView(): AdminPurgeCommentView? {
+internal fun PieFedAdminPurgeCommentView.toAdminPurgeCommentView(): AdminPurgeCommentView? {
   return AdminPurgeCommentView(
     admin_purge_comment = adminPurgeComment.toAdminPurgeComment() ?: return null,
     post = post.toPost(),
@@ -891,16 +919,15 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgeCommentView.t
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.AdminPurgeComment.toAdminPurgeComment(): AdminPurgeComment? =
-  AdminPurgeComment(
-    id = id,
-    admin_person_id = adminPersonId.toLong(),
-    post_id = postId,
-    reason = reason,
-    when_ = `when`,
-  )
+internal fun PieFedAdminPurgeComment.toAdminPurgeComment(): AdminPurgeComment? = AdminPurgeComment(
+  id = id,
+  admin_person_id = adminPersonId.toLong(),
+  post_id = postId,
+  reason = reason,
+  when_ = `when`,
+)
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModHideCommunityView.toModHideCommunityView(): ModHideCommunityView? {
+internal fun PieFedModHideCommunityView.toModHideCommunityView(): ModHideCommunityView? {
   return ModHideCommunityView(
     mod_hide_community = modHideCommunity.toModHideCommunity() ?: return null,
     community = community.toCommunity(),
@@ -908,7 +935,7 @@ internal fun com.idunnololz.summit.api.dto.piefed.models.ModHideCommunityView.to
   )
 }
 
-internal fun com.idunnololz.summit.api.dto.piefed.models.ModHideCommunity.toModHideCommunity(): ModHideCommunity? {
+internal fun PieFedModHideCommunity.toModHideCommunity(): ModHideCommunity? {
   return ModHideCommunity(
     id = id,
     community_id = communityId ?: return null,
@@ -980,7 +1007,7 @@ internal fun PostLikeView.toVoteView() = VoteView(
   score = score.toLong(),
 )
 
-// internal fun com.idunnololz.summit.api.dto.piefed.models.ModRemovePostView.toModRemovePostView(): ModRemovePostView =
+// internal fun PieFedModRemovePostView.toModRemovePostView(): ModRemovePostView =
 //  ModRemovePostView(
 //    mod_remove_post = modRemovePost,
 //    moderator,

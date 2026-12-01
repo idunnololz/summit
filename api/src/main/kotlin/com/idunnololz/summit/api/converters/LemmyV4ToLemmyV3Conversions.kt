@@ -78,6 +78,7 @@ import com.idunnololz.summit.api.dto.lemmy.v4.models.PostReportView as PostRepor
 import com.idunnololz.summit.api.dto.lemmy.v4.models.PostSortType
 import com.idunnololz.summit.api.dto.lemmy.v4.models.PostView as PostViewV4
 import com.idunnololz.summit.api.dto.lemmy.v4.models.PrivateMessage as PrivateMessageV4
+import com.idunnololz.summit.api.dto.lemmy.v4.models.PrivateMessageReportView as LemmyV4PrivateMessageReportView
 import com.idunnololz.summit.api.dto.lemmy.v4.models.PrivateMessageView as PrivateMessageViewV4
 import com.idunnololz.summit.api.dto.lemmy.v4.models.RegistrationApplicationView
 import com.idunnololz.summit.api.dto.lemmy.v4.models.RegistrationMode as RegistrationModeV4
@@ -438,7 +439,7 @@ fun CommunityModeratorViewV4.toCommunityModeratorView(): CommunityModeratorView 
     moderator.toPerson(false, null, false),
   )
 
-fun com.idunnololz.summit.api.dto.lemmy.v4.models.PrivateMessageReportView.toPrivateMessageReportView(): PrivateMessageReportView =
+fun LemmyV4PrivateMessageReportView.toPrivateMessageReportView(): PrivateMessageReportView =
   PrivateMessageReportView(
     private_message_report = privateMessageReport.toPrivateMessageReport(),
     private_message = privateMessage.toPrivateMessage(read = false),

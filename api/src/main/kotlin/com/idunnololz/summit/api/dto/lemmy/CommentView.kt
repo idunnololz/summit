@@ -13,7 +13,7 @@ data class CommentView(
   val creator_banned_from_community: Boolean,
   val creator_is_moderator: Boolean?,
   val creator_is_admin: Boolean?,
-  val subscribed: SubscribedType /* "Subscribed" | "NotSubscribed" | "Pending" */,
+  val subscribed: SubscribedType,
   val saved: Boolean,
   val creator_blocked: Boolean,
   val my_vote: Int? = null,

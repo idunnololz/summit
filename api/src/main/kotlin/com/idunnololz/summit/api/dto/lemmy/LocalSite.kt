@@ -15,7 +15,7 @@ data class LocalSite(
   val application_question: String? = null,
   val private_instance: Boolean = false,
   val default_theme: String? = null,
-  val default_post_listing_type: ListingType /* "All" | "Local" | "Subscribed" */ = ListingType.All,
+  val default_post_listing_type: ListingType = ListingType.All,
   val legal_information: String? = null,
   val hide_modlog_mod_names: Boolean = true,
   val application_email_admins: Boolean = false,
@@ -28,6 +28,6 @@ data class LocalSite(
   val captcha_difficulty: String? = null,
   val published: String? = null,
   val updated: String? = null,
-  val registration_mode: RegistrationMode /* "Closed" | "RequireApplication" | "Open" */ = RegistrationMode.Open,
+  val registration_mode: RegistrationMode = RegistrationMode.Open,
   val reports_email_admins: Boolean = false,
 ) : Parcelable

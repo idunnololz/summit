@@ -1,8 +1,8 @@
 package com.idunnololz.summit.api.dto.lemmy
 
 data class GetComments(
-  val type_: ListingType? /* "All" | "Local" | "Subscribed" */ = null,
-  val sort: CommentSortType? /* "Hot" | "Top" | "New" | "Old" */ = null,
+  val type_: ListingType? = null,
+  val sort: CommentSortType? = null,
   val max_depth: Int? = null,
   val page: Int? = null,
   val limit: Int? = null,

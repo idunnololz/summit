@@ -13,7 +13,7 @@ data class EditSite(
   val application_question: String? = null,
   val private_instance: Boolean? = null,
   val default_theme: String? = null,
-  val default_post_listing_type: ListingType? /* "All" | "Local" | "Subscribed" */ = null,
+  val default_post_listing_type: ListingType? = null,
   val legal_information: String? = null,
   val application_email_admins: Boolean? = null,
   val hide_modlog_mod_names: Boolean? = null,
@@ -40,6 +40,6 @@ data class EditSite(
   val allowed_instances: List<String>? = null,
   val blocked_instances: List<String>? = null,
   val taglines: List<String>? = null,
-  val registration_mode: RegistrationMode? /* "Closed" | "RequireApplication" | "Open" */ = null,
+  val registration_mode: RegistrationMode? = null,
   val reports_email_admins: Boolean? = null,
 )
