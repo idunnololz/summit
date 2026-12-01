@@ -69,7 +69,7 @@ open class LemmyListSource<T, O, Key>(
     if (index < allObjects.size && !force) {
       return Result.success(allObjects[index].obj)
     }
-    val result = _getPage(index / pageSize, force, deleteCacheOnForce = false)
+    val result = getPageInternal(index / pageSize, force, deleteCacheOnForce = false)
 
     return result.fold(
       {
@@ -85,7 +85,7 @@ open class LemmyListSource<T, O, Key>(
     pageIndex: Int,
     force: Boolean = false,
     deleteCacheOnForce: Boolean = true,
-  ): PageResult<T> = _getPage(
+  ): PageResult<T> = getPageInternal(
     pageIndex = pageIndex,
     force = force,
     deleteCacheOnForce = deleteCacheOnForce,
@@ -98,7 +98,7 @@ open class LemmyListSource<T, O, Key>(
     },
   )
 
-  private suspend fun _getPage(
+  private suspend fun getPageInternal(
     pageIndex: Int,
     force: Boolean = false,
     deleteCacheOnForce: Boolean = true,

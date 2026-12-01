@@ -145,12 +145,12 @@ abstract class MainDatabase : RoomDatabase() {
   companion object {
 
     @Volatile
-    private var INSTANCE: MainDatabase? = null
+    private var instance: MainDatabase? = null
 
     const val DATABASE_NAME = "main.db"
 
-    fun getInstance(context: Context, json: Json): MainDatabase = INSTANCE ?: synchronized(this) {
-      INSTANCE ?: buildDatabase(context, DATABASE_NAME, json).also { INSTANCE = it }
+    fun getInstance(context: Context, json: Json): MainDatabase = instance ?: synchronized(this) {
+      instance ?: buildDatabase(context, DATABASE_NAME, json).also { instance = it }
     }
 
     fun buildDatabase(context: Context, dbName: String, json: Json): MainDatabase {
@@ -197,7 +197,7 @@ abstract class MainDatabase : RoomDatabase() {
         .addMigrations(MIGRATION_39_40)
         .addMigrations(MIGRATION_40_41)
         .addMigrations(MIGRATION_44_45)
-        .addMigrations(MIGRATION_48_49(json))
+        .addMigrations(migration48To49(json))
         .addMigrations(MIGRATION_50_51)
         .addMigrations(MIGRATION_51_52)
         .addMigrations(MIGRATION_52_53)
@@ -364,7 +364,7 @@ val MIGRATION_44_45 = object : Migration(44, 45) {
   }
 }
 
-fun MIGRATION_48_49(json: Json) = object : Migration(48, 49) {
+fun migration48To49(json: Json) = object : Migration(48, 49) {
   override fun migrate(db: SupportSQLiteDatabase) {
     val lemmyActionConverters = LemmyActionConverters(json)
     val allFailedActions = getAllFailedActions(db, lemmyActionConverters)

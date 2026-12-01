@@ -7,74 +7,74 @@ fun getAllFailedActions(
   db: SupportSQLiteDatabase,
   converters: LemmyActionConverters,
 ): List<OldLemmyFailedAction> {
-  val _sql = "SELECT * FROM lemmy_failed_actions"
-  return db.query(_sql).let { _connection ->
-    val cursor = _connection
+  val sql = "SELECT * FROM lemmy_failed_actions"
+  return db.query(sql).let { connection ->
+    val cursor = connection
     try {
-      val _columnIndexOfId: Int = _connection.getColumnIndexOrThrow("id")
-      val _columnIndexOfTs: Int = _connection.getColumnIndexOrThrow("ts")
-      val _columnIndexOfCreationTs: Int = _connection.getColumnIndexOrThrow("cts")
-      val _columnIndexOfFailedTs: Int = _connection.getColumnIndexOrThrow("fts")
-      val _columnIndexOfError: Int = _connection.getColumnIndexOrThrow("error")
-      val _columnIndexOfInfo: Int = _connection.getColumnIndexOrThrow("info")
-      val _columnIndexOfSeen: Int = _connection.getColumnIndexOrThrow("seen")
-      val _result: MutableList<OldLemmyFailedAction> = mutableListOf()
+      val columnIndexOfId: Int = connection.getColumnIndexOrThrow("id")
+      val columnIndexOfTs: Int = connection.getColumnIndexOrThrow("ts")
+      val columnIndexOfCreationTs: Int = connection.getColumnIndexOrThrow("cts")
+      val columnIndexOfFailedTs: Int = connection.getColumnIndexOrThrow("fts")
+      val columnIndexOfError: Int = connection.getColumnIndexOrThrow("error")
+      val columnIndexOfInfo: Int = connection.getColumnIndexOrThrow("info")
+      val columnIndexOfSeen: Int = connection.getColumnIndexOrThrow("seen")
+      val result: MutableList<OldLemmyFailedAction> = mutableListOf()
       while (cursor.moveToNext()) {
-        val _item: OldLemmyFailedAction
-        val _tmpId: Long
-        _tmpId = cursor.getLong(_columnIndexOfId)
-        val _tmpTs: Long
-        _tmpTs = cursor.getLong(_columnIndexOfTs)
-        val _tmpCreationTs: Long
-        _tmpCreationTs = cursor.getLong(_columnIndexOfCreationTs)
-        val _tmpFailedTs: Long
-        _tmpFailedTs = cursor.getLong(_columnIndexOfFailedTs)
-        val _tmpError: LemmyActionFailureReason
-        val _tmp: String
-        _tmp = cursor.getString(_columnIndexOfError)
+        val item: OldLemmyFailedAction
+        val tmpId: Long
+        tmpId = cursor.getLong(columnIndexOfId)
+        val tmpTs: Long
+        tmpTs = cursor.getLong(columnIndexOfTs)
+        val tmpCreationTs: Long
+        tmpCreationTs = cursor.getLong(columnIndexOfCreationTs)
+        val tmpFailedTs: Long
+        tmpFailedTs = cursor.getLong(columnIndexOfFailedTs)
+        val tmpError: LemmyActionFailureReason
+        val tmp: String
+        tmp = cursor.getString(columnIndexOfError)
 
-        val _tmp_1: LemmyActionFailureReason? =
-          converters.stringToLemmyActionFailureReason(_tmp)
-        if (_tmp_1 == null) {
+        val tmp1: LemmyActionFailureReason? =
+          converters.stringToLemmyActionFailureReason(tmp)
+        if (tmp1 == null) {
           error(
             "Expected NON-NULL 'com.idunnololz.summit.lemmy.actions.LemmyActionFailureReason', but it was NULL.",
           )
         } else {
-          _tmpError = _tmp_1
+          tmpError = tmp1
         }
-        val _tmpInfo: ActionInfo?
-        val _tmp_2: String?
-        if (cursor.isNull(_columnIndexOfInfo)) {
-          _tmp_2 = null
+        val tmpInfo: ActionInfo?
+        val tmp2: String?
+        if (cursor.isNull(columnIndexOfInfo)) {
+          tmp2 = null
         } else {
-          _tmp_2 = cursor.getString(_columnIndexOfInfo)
+          tmp2 = cursor.getString(columnIndexOfInfo)
         }
-        if (_tmp_2 == null) {
-          _tmpInfo = null
+        if (tmp2 == null) {
+          tmpInfo = null
         } else {
-          _tmpInfo = converters.stringToActionInfo(_tmp_2)
+          tmpInfo = converters.stringToActionInfo(tmp2)
         }
-        val _tmpSeen: Boolean?
-        val _tmp_3: Int?
-        if (cursor.isNull(_columnIndexOfSeen)) {
-          _tmp_3 = null
+        val tmpSeen: Boolean?
+        val tmp3: Int?
+        if (cursor.isNull(columnIndexOfSeen)) {
+          tmp3 = null
         } else {
-          _tmp_3 = cursor.getLong(_columnIndexOfSeen).toInt()
+          tmp3 = cursor.getLong(columnIndexOfSeen).toInt()
         }
-        _tmpSeen = _tmp_3?.let { it != 0 }
-        _item =
+        tmpSeen = tmp3?.let { it != 0 }
+        item =
           OldLemmyFailedAction(
-            _tmpId,
-            _tmpTs,
-            _tmpCreationTs,
-            _tmpFailedTs,
-            _tmpError,
-            _tmpInfo,
-            _tmpSeen,
+            tmpId,
+            tmpTs,
+            tmpCreationTs,
+            tmpFailedTs,
+            tmpError,
+            tmpInfo,
+            tmpSeen,
           )
-        _result.add(_item)
+        result.add(item)
       }
-      _result
+      result
     } finally {
       cursor.close()
     }
@@ -85,39 +85,39 @@ fun getAllCompletedActions(
   db: SupportSQLiteDatabase,
   converters: LemmyActionConverters,
 ): List<OldLemmyCompletedAction> {
-  val _sql = "SELECT * FROM lemmy_completed_actions"
-  return db.query(_sql).let { _connection ->
-    val cursor = _connection
+  val sql = "SELECT * FROM lemmy_completed_actions"
+  return db.query(sql).let { connection ->
+    val cursor = connection
     try {
-      val _columnIndexOfId: Int = _connection.getColumnIndexOrThrow("id")
-      val _columnIndexOfTs: Int = _connection.getColumnIndexOrThrow("ts")
-      val _columnIndexOfCreationTs: Int = _connection.getColumnIndexOrThrow("cts")
-      val _columnIndexOfInfo: Int = _connection.getColumnIndexOrThrow("info")
-      val _result: MutableList<OldLemmyCompletedAction> = mutableListOf()
+      val columnIndexOfId: Int = connection.getColumnIndexOrThrow("id")
+      val columnIndexOfTs: Int = connection.getColumnIndexOrThrow("ts")
+      val columnIndexOfCreationTs: Int = connection.getColumnIndexOrThrow("cts")
+      val columnIndexOfInfo: Int = connection.getColumnIndexOrThrow("info")
+      val result: MutableList<OldLemmyCompletedAction> = mutableListOf()
       while (cursor.moveToNext()) {
-        val _item: OldLemmyCompletedAction
-        val _tmpId: Long
-        _tmpId = cursor.getLong(_columnIndexOfId)
-        val _tmpTs: Long
-        _tmpTs = cursor.getLong(_columnIndexOfTs)
-        val _tmpCreationTs: Long
-        _tmpCreationTs = cursor.getLong(_columnIndexOfCreationTs)
-        val _tmpInfo: ActionInfo?
-        val _tmp: String?
-        if (cursor.isNull(_columnIndexOfInfo)) {
-          _tmp = null
+        val item: OldLemmyCompletedAction
+        val tmpId: Long
+        tmpId = cursor.getLong(columnIndexOfId)
+        val tmpTs: Long
+        tmpTs = cursor.getLong(columnIndexOfTs)
+        val tmpCreationTs: Long
+        tmpCreationTs = cursor.getLong(columnIndexOfCreationTs)
+        val tmpInfo: ActionInfo?
+        val tmp: String?
+        if (cursor.isNull(columnIndexOfInfo)) {
+          tmp = null
         } else {
-          _tmp = cursor.getString(_columnIndexOfInfo)
+          tmp = cursor.getString(columnIndexOfInfo)
         }
-        if (_tmp == null) {
-          _tmpInfo = null
+        if (tmp == null) {
+          tmpInfo = null
         } else {
-          _tmpInfo = converters.stringToActionInfo(_tmp)
+          tmpInfo = converters.stringToActionInfo(tmp)
         }
-        _item = OldLemmyCompletedAction(_tmpId, _tmpTs, _tmpCreationTs, _tmpInfo)
-        _result.add(_item)
+        item = OldLemmyCompletedAction(tmpId, tmpTs, tmpCreationTs, tmpInfo)
+        result.add(item)
       }
-      _result
+      result
     } finally {
       cursor.close()
     }

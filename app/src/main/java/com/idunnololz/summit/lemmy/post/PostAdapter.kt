@@ -60,7 +60,8 @@ import com.idunnololz.summit.models.PostView
 import com.idunnololz.summit.preview.VideoType
 import com.idunnololz.summit.util.Utils
 import com.idunnololz.summit.util.arrow.Either
-import com.idunnololz.summit.util.arrow.Either.*
+import com.idunnololz.summit.util.arrow.Either.Left
+import com.idunnololz.summit.util.arrow.Either.Right
 import com.idunnololz.summit.util.dateStringToTs
 import com.idunnololz.summit.util.ext.count
 import com.idunnololz.summit.util.ext.getDimen

@@ -207,7 +207,8 @@ class PostAndCommentViewBuilder @Inject constructor(
   private var showPostUpvotePercentage: Boolean = preferences.showPostUpvotePercentage
   private var showCommentUpvotePercentage: Boolean = preferences.showCommentUpvotePercentage
   private var useMultilinePostHeaders: Boolean = preferences.useMultilinePostHeaders
-  private var indicateCurrentUser: Boolean = preferences.indicatePostsAndCommentsCreatedByCurrentUser
+  private var indicateCurrentUser: Boolean =
+    preferences.indicatePostsAndCommentsCreatedByCurrentUser
   private var showProfileIcons: Boolean = preferences.showProfileIcons
   private var showDefaultProfileIcons: Boolean = preferences.showDefaultProfileIcons
   private var commentHeaderLayout: Int = preferences.commentHeaderLayout
@@ -218,7 +219,8 @@ class PostAndCommentViewBuilder @Inject constructor(
     ?: PostQuickActionsSettings()
   private var showEditedDate: Boolean = preferences.showEditedDate
   private var autoPlayVideos: Boolean = preferences.inlineVideoAutoPlayVideos
-  private var useCondensedTypefaceForCommentHeaders: Boolean = preferences.useCondensedTypefaceForCommentHeaders
+  private var useCondensedTypefaceForCommentHeaders: Boolean =
+    preferences.useCondensedTypefaceForCommentHeaders
   private var parseMarkdownInPostTitles: Boolean = preferences.parseMarkdownInPostTitles
   private var showCrossPostsInPost: Boolean = preferences.showCrossPostsInPost
   private var wrapCommentHeader: Boolean = preferences.wrapCommentHeader

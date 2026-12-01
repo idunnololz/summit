@@ -263,7 +263,7 @@ class CommunityFragment :
     }
   }
 
-  private val _layoutSelectorMenu: BottomMenu by lazy {
+  private val layoutSelectorMenu: BottomMenu by lazy {
     makeLayoutSelectorMenu {
       preferences.setPostsLayout(it)
       onSelectedLayoutChanged()
@@ -1205,7 +1205,8 @@ class CommunityFragment :
       }
 
       if (savedInstanceState != null && preferences.restoreBrowsingSessions) {
-        viewModel.restoreFromState(/* uses restored state set in onCreate() */)
+        // Uses the restored state set in onCreate().
+        viewModel.restoreFromState()
       } else if (adapter?.items.isNullOrEmpty()) {
         viewModel.fetchInitialPage()
       }
@@ -1515,40 +1516,40 @@ class CommunityFragment :
   private fun getLayoutMenu(): BottomMenu {
     when (preferences.getPostsLayout()) {
       CommunityLayout.Compact ->
-        _layoutSelectorMenu.setChecked(R.id.layout_compact)
+        layoutSelectorMenu.setChecked(R.id.layout_compact)
 
       CommunityLayout.List ->
-        _layoutSelectorMenu.setChecked(R.id.layout_list)
+        layoutSelectorMenu.setChecked(R.id.layout_list)
 
       CommunityLayout.List2 ->
-        _layoutSelectorMenu.setChecked(R.id.layout_list2)
+        layoutSelectorMenu.setChecked(R.id.layout_list2)
 
       CommunityLayout.LargeList ->
-        _layoutSelectorMenu.setChecked(R.id.layout_large_list)
+        layoutSelectorMenu.setChecked(R.id.layout_large_list)
 
       CommunityLayout.Card ->
-        _layoutSelectorMenu.setChecked(R.id.layout_card)
+        layoutSelectorMenu.setChecked(R.id.layout_card)
 
       CommunityLayout.Card2 ->
-        _layoutSelectorMenu.setChecked(R.id.layout_card2)
+        layoutSelectorMenu.setChecked(R.id.layout_card2)
 
       CommunityLayout.Card3 ->
-        _layoutSelectorMenu.setChecked(R.id.layout_card3)
+        layoutSelectorMenu.setChecked(R.id.layout_card3)
 
       CommunityLayout.Full ->
-        _layoutSelectorMenu.setChecked(R.id.layout_full)
+        layoutSelectorMenu.setChecked(R.id.layout_full)
 
       CommunityLayout.ListWithCards ->
-        _layoutSelectorMenu.setChecked(R.id.layout_list_with_card)
+        layoutSelectorMenu.setChecked(R.id.layout_list_with_card)
 
       CommunityLayout.FullWithCards ->
-        _layoutSelectorMenu.setChecked(R.id.layout_full_with_card)
+        layoutSelectorMenu.setChecked(R.id.layout_full_with_card)
 
       CommunityLayout.SmartList ->
-        _layoutSelectorMenu.setChecked(R.id.layout_smart_list)
+        layoutSelectorMenu.setChecked(R.id.layout_smart_list)
     }
 
-    return _layoutSelectorMenu
+    return layoutSelectorMenu
   }
 
   private fun showOverflowMenu() {

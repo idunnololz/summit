@@ -36,7 +36,7 @@ fun PostView.getControversialRank(): Double {
 }
 
 private fun getHotRank(score: Int, timestamp: Long): Double {
-  val hoursDiff = (System.currentTimeMillis() - timestamp) / 3600000 /* 1 hour */
+  val hoursDiff = (System.currentTimeMillis() - timestamp) / 3600000 // Milliseconds per hour
 
   return if (hoursDiff < 168) {
     ln(max(2.0, score + 2.0)) / (hoursDiff + 2.0).pow(1.8)

@@ -3,7 +3,9 @@ package com.idunnololz.summit.actions.ui
 import android.content.Context
 import android.os.Parcelable
 import com.idunnololz.summit.R
-import com.idunnololz.summit.actions.ui.ActionDetails.*
+import com.idunnololz.summit.actions.ui.ActionDetails.FailureDetails
+import com.idunnololz.summit.actions.ui.ActionDetails.PendingDetails
+import com.idunnololz.summit.actions.ui.ActionDetails.SuccessDetails
 import com.idunnololz.summit.lemmy.actions.ActionInfo
 import com.idunnololz.summit.lemmy.actions.ActionStatus
 import com.idunnololz.summit.lemmy.actions.LemmyAction

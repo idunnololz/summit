@@ -19,7 +19,8 @@ import kotlinx.parcelize.Parcelize
   @JvmField var imageSourceIncludeGallery: Boolean = true,
   @JvmField var imageSourceIncludeCamera: Boolean = true,
   @JvmField var cropShape: CropShape = CropShape.RECTANGLE,
-  @JvmField var cornerShape: CropImageView.CropCornerShape = CropImageView.CropCornerShape.RECTANGLE,
+  @JvmField
+  var cornerShape: CropImageView.CropCornerShape = CropImageView.CropCornerShape.RECTANGLE,
   @JvmField @Px var cropCornerRadius: Float = TypedValue.applyDimension(
     TypedValue.COMPLEX_UNIT_DIP,
     10f,

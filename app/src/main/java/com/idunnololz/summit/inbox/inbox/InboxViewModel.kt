@@ -23,6 +23,7 @@ import com.idunnololz.summit.inbox.conversation.ConversationsManager
 import com.idunnololz.summit.inbox.conversation.ConversationsModel
 import com.idunnololz.summit.inbox.repository.InboxRepository
 import com.idunnololz.summit.lemmy.utils.listSource.PageResult
+import com.idunnololz.summit.lemmy.utils.listSource.PageResult.SuccessPageResult
 import com.idunnololz.summit.lemmy.utils.listSource.onFailure
 import com.idunnololz.summit.lemmy.utils.listSource.onSuccess
 import com.idunnololz.summit.notifications.NotificationsManager
@@ -631,7 +632,7 @@ class InboxViewModel @Inject constructor(
       ?.read ?: inboxItem.isRead
 }
 
-private fun PageResult.SuccessPageResult<LiteInboxItem>.toInboxItemResult(): PageResult.SuccessPageResult<InboxItem> =
+private fun SuccessPageResult<LiteInboxItem>.toInboxItemResult(): SuccessPageResult<InboxItem> =
   PageResult.SuccessPageResult(
     pageIndex = pageIndex,
     items = items.filterIsInstance<InboxItem>(),

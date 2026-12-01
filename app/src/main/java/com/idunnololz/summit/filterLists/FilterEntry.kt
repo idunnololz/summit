@@ -61,6 +61,7 @@ data class FilterEntryOptions(
 
 typealias FilterTypeId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object FilterTypeIds {
   const val KeywordFilter = 1
   const val InstanceFilter = 2
@@ -71,6 +72,7 @@ object FilterTypeIds {
 
 typealias ContentTypeId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object ContentTypeIds {
   const val PostListType = 1
   const val CommentListType = 2

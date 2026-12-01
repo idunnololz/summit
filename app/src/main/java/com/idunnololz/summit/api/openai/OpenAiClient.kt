@@ -26,7 +26,7 @@ class OpenAiClient @Inject constructor(
   }
 
   val diskCache = CborDiskCache
-    .create(directoryHelper.openAiCacheDir, 1, 10L * 1024L * 1024L /* 10MB */)
+    .create(directoryHelper.openAiCacheDir, 1, 10L * 1024L * 1024L) // 10 MiB
 
   suspend fun checkImage(
     imageKey: String,

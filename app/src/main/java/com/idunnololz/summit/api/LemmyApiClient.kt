@@ -972,7 +972,7 @@ class LemmyApiClient @Inject constructor(
   }
 
   suspend fun fetchReplies(
-    sort: CommentSortType? /* "Hot" | "Top" | "New" | "Old" */ = null,
+    sort: CommentSortType? = null,
     page: Int? = null,
     limit: Int? = null,
     unreadOnly: Boolean? = null,
@@ -992,7 +992,7 @@ class LemmyApiClient @Inject constructor(
   }
 
   suspend fun fetchMentions(
-    sort: CommentSortType? /* "Hot" | "Top" | "New" | "Old" */ = null,
+    sort: CommentSortType? = null,
     page: Int? = null,
     limit: Int? = null,
     unreadOnly: Boolean? = null,
@@ -1412,8 +1412,7 @@ class LemmyApiClient @Inject constructor(
     communityId: CommunityId? = null,
     page: Int? = null,
     limit: Int? = null,
-    actionType: ModlogActionType? /* "All" | "ModRemovePost" | "ModLockPost" | "ModFeaturePost" | "ModRemoveComment" | "ModRemoveCommunity" | "ModBanFromCommunity" | "ModAddCommunity" | "ModTransferCommunity" | "ModAdd" | "ModBan" | "ModHideCommunity" | "AdminPurgePerson" | "AdminPurgeCommunity" | "AdminPurgePost" | "AdminPurgeComment" */ =
-      null,
+    actionType: ModlogActionType? = null,
     otherPersonId: PersonId? = null,
     post_id: PostId? = null,
     comment_id: CommentId? = null,

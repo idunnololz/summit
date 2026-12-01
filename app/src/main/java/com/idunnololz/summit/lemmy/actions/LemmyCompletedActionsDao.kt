@@ -35,7 +35,8 @@ interface LemmyCompletedActionsDao {
   suspend fun count(): Int
 
   @Query(
-    "DELETE FROM lemmy_completed_actions WHERE id IN (SELECT id FROM lemmy_completed_actions ORDER BY ts DESC " +
+    "DELETE FROM lemmy_completed_actions WHERE id IN " +
+      "(SELECT id FROM lemmy_completed_actions ORDER BY ts DESC " +
       "LIMIT 10 OFFSET $COMPLETED_ACTIONS_LIMIT)",
   )
   suspend fun pruneDb()

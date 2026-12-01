@@ -443,7 +443,7 @@ class PostAndCommentsLoader @AssistedInject constructor(
     postModel.value = StatefulData.Loading()
 
     return coroutineScope.launch(Dispatchers.Default) {
-      _fetchPostData(
+      fetchPostDataInternal(
         fetchPostData = fetchPostData,
         fetchCommentData = fetchCommentData,
         force = force,
@@ -503,7 +503,7 @@ class PostAndCommentsLoader @AssistedInject constructor(
     )
   }
 
-  private suspend fun _fetchPostData(
+  private suspend fun fetchPostDataInternal(
     fetchPostData: Boolean = true,
     fetchCommentData: Boolean = true,
     force: Boolean = false,
@@ -511,7 +511,7 @@ class PostAndCommentsLoader @AssistedInject constructor(
   ) {
     Log.d(
       TAG,
-      "_fetchPostData(): fetchPostData = $fetchPostData fetchCommentData = $fetchCommentData",
+      "fetchPostDataInternal(): fetchPostData = $fetchPostData fetchCommentData = $fetchCommentData",
     )
     mutex.withLock {
       val sortOrder = commentsSortOrder.toApiSortOrder()

@@ -554,7 +554,8 @@ class CropImageView @JvmOverloads constructor(
    * @return a Rect instance containing cropped area boundaries of the source Bitmap
    */
   val cropWindowRect: RectF?
-    get() = mCropOverlayView?.cropWindowRect // Get crop window position relative to the displayed image.
+    // Get the crop window position relative to the displayed image.
+    get() = mCropOverlayView?.cropWindowRect
 
   /**
    * Gets the 4 points of crop window's position relative to the source Bitmap (not the image
@@ -876,11 +877,12 @@ class CropImageView @JvmOverloads constructor(
       halfHeight *= change.toFloat()
       // calculate the new crop window rectangle to center in the same location and have proper
       // width/height
-      BitmapUtils.RECT[
-        BitmapUtils.POINTS2[0] - halfWidth, BitmapUtils.POINTS2[1] - halfHeight, BitmapUtils.POINTS2[0] +
-          halfWidth,
-      ] =
-        BitmapUtils.POINTS2[1] + halfHeight
+      BitmapUtils.RECT.set(
+        BitmapUtils.POINTS2[0] - halfWidth,
+        BitmapUtils.POINTS2[1] - halfHeight,
+        BitmapUtils.POINTS2[0] + halfWidth,
+        BitmapUtils.POINTS2[1] + halfHeight,
+      )
       mCropOverlayView.resetCropOverlayView()
       mCropOverlayView.cropWindowRect = BitmapUtils.RECT
       applyImageMatrix(
@@ -1025,7 +1027,7 @@ class CropImageView @JvmOverloads constructor(
             }
           }
 
-          luminosity /= bitmapWidth * bitmapHeight * 3 /* 3 for RGB */
+          luminosity /= bitmapWidth * bitmapHeight * 3 // 3 for RGB
 
           ensureActive()
 

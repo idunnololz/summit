@@ -78,20 +78,21 @@ class InboxRepository @Inject constructor(
     val seenIds = mutableSetOf<Int>()
     val allItems = mutableListOf<LiteInboxItem>()
 
-    suspend fun getPage(pageIndex: Int, force: Boolean, retainItemsOnForce: Boolean) = _getPage(
-      pageIndex = pageIndex,
-      force = force,
-      retainItemsOnForce = retainItemsOnForce,
-    ).fold(
-      {
-        it
-      },
-      {
-        PageResult.ErrorPageResult(pageIndex, it)
-      },
-    )
+    suspend fun getPage(pageIndex: Int, force: Boolean, retainItemsOnForce: Boolean) =
+      getPageInternal(
+        pageIndex = pageIndex,
+        force = force,
+        retainItemsOnForce = retainItemsOnForce,
+      ).fold(
+        {
+          it
+        },
+        {
+          PageResult.ErrorPageResult(pageIndex, it)
+        },
+      )
 
-    private suspend fun _getPage(
+    private suspend fun getPageInternal(
       pageIndex: Int,
       force: Boolean,
       retainItemsOnForce: Boolean,

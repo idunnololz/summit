@@ -23,22 +23,22 @@ class UserTagsViewModel @Inject constructor(
   init {
     viewModelScope.launch {
       userTagsManager.onChangedFlow.collect {
-        _refresh(force = true)
+        refreshInternal(force = true)
       }
     }
 
     viewModelScope.launch {
-      _refresh()
+      refreshInternal()
     }
   }
 
   fun refresh(force: Boolean = false) {
     viewModelScope.launch {
-      _refresh(force)
+      refreshInternal(force)
     }
   }
 
-  private suspend fun _refresh(force: Boolean = false) {
+  private suspend fun refreshInternal(force: Boolean = false) {
     if (model.valueOrNull != null && !force) {
       return
     }

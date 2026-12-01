@@ -19,7 +19,7 @@ class MultiLemmyListSource<T, O, Key>(
   val allItems = mutableListOf<T>()
 
   suspend fun getPage(pageIndex: Int, force: Boolean, retainItemsOnForce: Boolean): PageResult<T> =
-    _getPage(
+    getPageInternal(
       pageIndex = pageIndex,
       force = force,
       retainItemsOnForce = retainItemsOnForce,
@@ -32,7 +32,7 @@ class MultiLemmyListSource<T, O, Key>(
       },
     )
 
-  private suspend fun _getPage(
+  private suspend fun getPageInternal(
     pageIndex: Int,
     force: Boolean,
     retainItemsOnForce: Boolean,

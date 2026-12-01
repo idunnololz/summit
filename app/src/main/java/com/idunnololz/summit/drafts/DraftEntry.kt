@@ -61,6 +61,7 @@ class DraftConverters(
   }
 }
 
+@Suppress("ktlint:standard:property-naming")
 object DraftTypes {
   const val Post = 1
   const val Comment = 2

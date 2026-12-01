@@ -55,7 +55,7 @@ abstract class CursorBackedSingleDataSource<T, O>(
       return Result.failure(it)
     }
 
-    return _fetchPosts(
+    return fetchPostsInternal(
       sortOrder = sortOrder,
       page = page,
       force = force,
@@ -93,7 +93,7 @@ abstract class CursorBackedSingleDataSource<T, O>(
     Log.d(TAG, "cursor index outside of current range, fetching more cursors...")
 
     while (cursorIds.size <= page) {
-      _fetchPosts(
+      fetchPostsInternal(
         sortOrder = sortOrder,
         page = cursorIds.lastIndex,
         force = force,
@@ -112,7 +112,7 @@ abstract class CursorBackedSingleDataSource<T, O>(
     return Result.success(Unit)
   }
 
-  private suspend fun _fetchPosts(
+  private suspend fun fetchPostsInternal(
     sortOrder: O?,
     page: Int,
     force: Boolean,
@@ -136,7 +136,7 @@ abstract class CursorBackedSingleDataSource<T, O>(
       cursorIds[page]
     }
 
-    Log.d(TAG, "_fetchPosts - $pageIndex $cursor")
+    Log.d(TAG, "fetchPostsInternal - $pageIndex $cursor")
 
     return fetchObjects(
       cursor,

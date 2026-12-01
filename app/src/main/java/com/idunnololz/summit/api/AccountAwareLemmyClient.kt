@@ -707,34 +707,32 @@ class AccountAwareLemmyClient @Inject constructor(
   }
 
   suspend fun fetchReplies(
-    sort: CommentSortType? /* "Hot" | "Top" | "New" | "Old" */ = null,
+    sort: CommentSortType? = null,
     page: Int? = 0,
     limit: Int? = 20,
     unreadOnly: Boolean? = null,
     account: Account? = accountForInstance(),
     force: Boolean,
-  ) =
-    if (account == null) {
-      createAccountErrorResult()
-    } else {
-      apiClient.fetchReplies(sort, page, limit, unreadOnly, account, force)
-        .autoSignOut(account)
-    }
+  ) = if (account == null) {
+    createAccountErrorResult()
+  } else {
+    apiClient.fetchReplies(sort, page, limit, unreadOnly, account, force)
+      .autoSignOut(account)
+  }
 
   suspend fun fetchMentions(
-    sort: CommentSortType? /* "Hot" | "Top" | "New" | "Old" */ = null,
+    sort: CommentSortType? = null,
     page: Int? = 0,
     limit: Int? = 20,
     unreadOnly: Boolean? = null,
     account: Account? = accountForInstance(),
     force: Boolean,
-  ) =
-    if (account == null) {
-      createAccountErrorResult()
-    } else {
-      apiClient.fetchMentions(sort, page, limit, unreadOnly, account, force)
-        .autoSignOut(account)
-    }
+  ) = if (account == null) {
+    createAccountErrorResult()
+  } else {
+    apiClient.fetchMentions(sort, page, limit, unreadOnly, account, force)
+      .autoSignOut(account)
+  }
 
   suspend fun fetchPrivateMessages(
     unreadOnly: Boolean? = null,
@@ -1083,28 +1081,26 @@ class AccountAwareLemmyClient @Inject constructor(
     communityId: CommunityId? = null,
     page: Int? = null,
     limit: Int? = null,
-    actionType: ModlogActionType? /* "All" | "ModRemovePost" | "ModLockPost" | "ModFeaturePost" | "ModRemoveComment" | "ModRemoveCommunity" | "ModBanFromCommunity" | "ModAddCommunity" | "ModTransferCommunity" | "ModAdd" | "ModBan" | "ModHideCommunity" | "AdminPurgePerson" | "AdminPurgeCommunity" | "AdminPurgePost" | "AdminPurgeComment" */ =
-      null,
+    actionType: ModlogActionType? = null,
     otherPersonId: PersonId? = null,
     post_id: PostId? = null,
     comment_id: CommentId? = null,
     force: Boolean,
     account: Account? = accountForInstance(),
-  ): Result<GetModlogResponse> =
-    apiClient
-      .fetchModLogs(
-        modPersonId = modPersonId,
-        communityId = communityId,
-        page = page,
-        limit = limit,
-        actionType = actionType,
-        otherPersonId = otherPersonId,
-        post_id = post_id,
-        comment_id = comment_id,
-        account = account,
-        force = force,
-      )
-      .autoSignOut(account)
+  ): Result<GetModlogResponse> = apiClient
+    .fetchModLogs(
+      modPersonId = modPersonId,
+      communityId = communityId,
+      page = page,
+      limit = limit,
+      actionType = actionType,
+      otherPersonId = otherPersonId,
+      post_id = post_id,
+      comment_id = comment_id,
+      account = account,
+      force = force,
+    )
+    .autoSignOut(account)
 
   suspend fun getRegistrationApplications(
     page: Int? = null,

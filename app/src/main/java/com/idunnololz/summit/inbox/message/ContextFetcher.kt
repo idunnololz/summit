@@ -76,7 +76,7 @@ class ContextFetcher @Inject constructor(
 
     commentContextFlow.emit(StatefulData.Loading())
 
-    return _fetchCommentContext(
+    return fetchCommentContextInternal(
       postId = postId,
       commentPath = commentPath,
       force = force,
@@ -91,7 +91,7 @@ class ContextFetcher @Inject constructor(
     }
   }
 
-  private suspend fun _fetchCommentContext(
+  private suspend fun fetchCommentContextInternal(
     postId: Int,
     commentPath: String?,
     force: Boolean,

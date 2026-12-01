@@ -226,14 +226,16 @@ class MentionsController @AssistedInject constructor(
                       val link = LinkUtils.getLinkForCommunity(
                         resultItem.communityView.community.toCommunityRef(),
                       )
-                      val text = "${resultItem.mentionPrefix}${resultItem.communityView.community.fullName}"
+                      val text =
+                        "${resultItem.mentionPrefix}${resultItem.communityView.community.fullName}"
                       "[$text]($link)"
                     }
                     is PersonResultItem -> {
                       val link = LinkUtils.getLinkForPerson(
                         resultItem.personView.person.toPersonRef(),
                       )
-                      val text = "${resultItem.mentionPrefix}${resultItem.personView.person.fullName}"
+                      val text =
+                        "${resultItem.mentionPrefix}${resultItem.personView.person.fullName}"
                       "[$text]($link)"
                     }
                     is EmojiResultItem -> {
