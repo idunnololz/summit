@@ -56,8 +56,8 @@ class GalleryImageView : ShapeableImageView {
 
   private var detector: GestureDetector
   private var scaleDetector: ScaleGestureDetector
-  private val _matrix: Matrix = Matrix()
-  private val _matrixArr = FloatArray(9)
+  private val internalMatrix: Matrix = Matrix()
+  private val internalMatrixArray = FloatArray(9)
   var controlStyle: ImageViewerControlStyleId = ImageViewerControlStyleIds.DEFAULT
 
   /**
@@ -422,7 +422,7 @@ class GalleryImageView : ShapeableImageView {
     val d = drawable ?: return
 
     // Get image matrix values and place them in an array
-    imageMatrix.getValues(_matrixArr)
+    imageMatrix.getValues(internalMatrixArray)
 
     val imageRatio = d.intrinsicWidth.toFloat() / d.intrinsicHeight.toFloat()
     val viewRatio = measuredWidth.toFloat() / measuredHeight.toFloat()
@@ -606,9 +606,9 @@ class GalleryImageView : ShapeableImageView {
   private fun updateMatrix() {
     Log.d(TAG, "curZoom: $curZoom")
 
-    _matrix.reset()
-    _matrix.postTranslate(offX + overScrollX, offY + overScrollY)
-    _matrix.postScale(curZoom, curZoom)
-    imageMatrix = _matrix
+    internalMatrix.reset()
+    internalMatrix.postTranslate(offX + overScrollX, offY + overScrollY)
+    internalMatrix.postScale(curZoom, curZoom)
+    imageMatrix = internalMatrix
   }
 }
