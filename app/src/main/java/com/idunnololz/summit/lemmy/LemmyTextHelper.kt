@@ -156,8 +156,8 @@ class LemmyTextHelper @Inject constructor(
     }
 
     return try {
-      val _spanned = spannableText ?: markwon.toMarkdown(text)
-      val spanned = SpannableStringBuilder(_spanned)
+      val parsedText = spannableText ?: markwon.toMarkdown(text)
+      val spanned = SpannableStringBuilder(parsedText)
 
       if (!autoLinkIpAddresses) {
         val spans = spanned.getSpans<URLSpan>(0, spanned.length)
@@ -224,7 +224,7 @@ class LemmyTextHelper @Inject constructor(
 
       updateHighlightTextData(textView)
 
-      _spanned
+      parsedText
     } catch (e: Exception) {
       Log.w(TAG, "Error parsing markdown. Falling back to plain text", e)
       textView.text = text

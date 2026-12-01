@@ -128,18 +128,18 @@ class LoadingIndicator @JvmOverloads constructor(
   override fun onVisibilityChanged(changedView: View, visibility: Int) {
     super.onVisibilityChanged(changedView, visibility)
     drawable.setVisible(
-      visibleToUser(), /* restart= */
-      false, /* animate= */
-      visibility == VISIBLE && playing,
+      visible = visibleToUser(),
+      restart = false,
+      animate = visibility == VISIBLE && playing,
     )
   }
 
   override fun onWindowVisibilityChanged(visibility: Int) {
     super.onWindowVisibilityChanged(visibility)
     drawable.setVisible(
-      visibleToUser(), /* restart= */
-      false, /* animate= */
-      visibility == VISIBLE && playing,
+      visible = visibleToUser(),
+      restart = false,
+      animate = visibility == VISIBLE && playing,
     )
   }
 

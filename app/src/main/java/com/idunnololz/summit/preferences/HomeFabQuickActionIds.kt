@@ -2,6 +2,7 @@ package com.idunnololz.summit.preferences
 
 typealias HomeFabQuickActionId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object HomeFabQuickActionIds {
   const val None: HomeFabQuickActionId = 0
   const val CreatePost: HomeFabQuickActionId = 1

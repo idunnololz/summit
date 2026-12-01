@@ -1,5 +1,6 @@
 package com.idunnololz.summit.preferences
 
+@Suppress("ktlint:standard:property-naming")
 object GlobalFontSizeId {
   const val Normal = 0
 

@@ -37,7 +37,7 @@ class LemmyMentionsPlugin : AbstractMarkwonPlugin() {
               name != null &&
               instance != null &&
               !name.contains("]") &&
-              !instance.contains("]") /* make sure we are not within a link def */
+              !instance.contains("]") // Exclude link definitions.
             ) {
               val linkStart = start + matcher.start()
               val linkEnd = start + matcher.end()

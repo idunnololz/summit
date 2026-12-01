@@ -2,6 +2,7 @@ package com.idunnololz.summit.settings.navigation
 
 typealias NavBarDestId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object NavBarDestinations {
   const val Home: NavBarDestId = 1
   const val Saved: NavBarDestId = 2

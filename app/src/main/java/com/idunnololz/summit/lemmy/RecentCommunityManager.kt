@@ -46,10 +46,9 @@ class RecentCommunityManager @Inject constructor(
   private val recentCommunitiesPostedTo =
     RecentCommunityCache(PREF_KEY_RECENT_COMMUNITIES_POSTED_TO)
 
-  fun getRecentCommunitiesVisited(): List<CommunityHistoryEntry> =
-    recentCommunities.getRecentsOrLoad()
-      .values
-      .sortedByDescending { it.ts }
+  fun getRecentCommunitiesVisited(): List<CommunityHistoryEntry> = recentCommunities.getRecents()
+    .values
+    .sortedByDescending { it.ts }
 
   fun addRecentCommunityVisited(communityRef: CommunityRef, iconUrl: String? = null) =
     recentCommunities.addRecent(communityRef, iconUrl)
@@ -58,7 +57,7 @@ class RecentCommunityManager @Inject constructor(
     recentCommunities.removeRecent(communityRef)
 
   fun getRecentCommunitiesPostedTo(): List<CommunityHistoryEntry> =
-    recentCommunitiesPostedTo.getRecentsOrLoad()
+    recentCommunitiesPostedTo.getRecents()
       .values
       .sortedByDescending { it.ts }
 
@@ -84,7 +83,7 @@ class RecentCommunityManager @Inject constructor(
     val key = communityRef.getKey()
     Log.d(TAG, "Add recent community: $key type: ${this.prefKey}")
 
-    val recents = this.getRecentsOrLoad()
+    val recents = this.getRecents()
 
     // move item to front...
     recents.remove(key)
@@ -114,7 +113,7 @@ class RecentCommunityManager @Inject constructor(
 
   private fun RecentCommunityCache.removeRecent(communityRef: CommunityRef) {
     val key = communityRef.getKey()
-    val recents = this.getRecentsOrLoad()
+    val recents = this.getRecents()
 
     recents.remove(key)
     saveChangedAsync()
@@ -144,7 +143,7 @@ class RecentCommunityManager @Inject constructor(
     }
   }
 
-  private fun RecentCommunityCache.getRecentsOrLoad(): LinkedHashMap<String, CommunityHistoryEntry> {
+  private fun RecentCommunityCache.getRecents(): LinkedHashMap<String, CommunityHistoryEntry> {
     val cache = this
     val recentCommunities = cache.recents
     if (recentCommunities != null) {
@@ -192,7 +191,7 @@ class RecentCommunityManager @Inject constructor(
   }
 
   fun clear() {
-    val recents = recentCommunities.getRecentsOrLoad()
+    val recents = recentCommunities.getRecents()
 
     recents.clear()
     recentCommunities.saveChangedAsync()

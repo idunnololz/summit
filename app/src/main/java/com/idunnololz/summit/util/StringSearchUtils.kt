@@ -15,7 +15,7 @@ object StringSearchUtils {
     }
     val longerLength = longer.length
     if (longerLength == 0) {
-      return 1.0 /* both strings are zero length */
+      return 1.0 // Both strings are empty.
     }
         /* // If you have Apache Commons Text, you can use it to calculate the edit distance:
         LevenshteinDistance levenshteinDistance = new LevenshteinDistance();

@@ -6,7 +6,7 @@ import com.idunnololz.summit.api.dto.lemmy.PersonView
 import com.idunnololz.summit.api.dto.lemmy.SearchType
 
 data class SearchResponse(
-  val type: SearchType? /* "All" | "Comments" | "Posts" | "Communities" | "Users" | "Url" */,
+  val type: SearchType?,
   val comments: List<CommentView>,
   val posts: List<PostView>,
   val communities: List<CommunityView>,

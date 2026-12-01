@@ -122,6 +122,7 @@ enum class LinkContext {
   Force,
 }
 
+@Suppress("ktlint:standard:property-naming")
 object PreviewLinkOptions {
   const val PreviewTextLinks = 0
   const val PreviewNoLinks = 1

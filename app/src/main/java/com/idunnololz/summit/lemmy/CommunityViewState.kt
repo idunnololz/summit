@@ -47,13 +47,17 @@ fun CommunityRef.toUri(apiInstance: String): Uri {
   val url = when (val community = this) {
     is CommunityRef.All ->
       "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=All"
-    is CommunityRef.Local -> "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=Local"
-    is CommunityRef.CommunityRefByName -> "https://${community.instance}/c/${community.name}?dataType=Post"
-    is CommunityRef.Subscribed -> "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=Subscribed"
+    is CommunityRef.Local ->
+      "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=Local"
+    is CommunityRef.CommunityRefByName ->
+      "https://${community.instance}/c/${community.name}?dataType=Post"
+    is CommunityRef.Subscribed ->
+      "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=Subscribed"
     is CommunityRef.MultiCommunity -> "https://$apiInstance/#!mc=${json.encodeToString(
       community,
     )}"
-    is CommunityRef.ModeratedCommunities -> "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=ModeratorView"
+    is CommunityRef.ModeratedCommunities ->
+      "https://${community.instance ?: apiInstance}/?dataType=Post&listingType=ModeratorView"
     is CommunityRef.AllSubscribed -> "https://$apiInstance/#!as="
   }
 

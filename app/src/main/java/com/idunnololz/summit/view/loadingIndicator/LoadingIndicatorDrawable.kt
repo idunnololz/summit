@@ -98,7 +98,7 @@ class LoadingIndicatorDrawable internal constructor(
 
   @CanIgnoreReturnValue
   override fun setVisible(visible: Boolean, restart: Boolean): Boolean =
-    setVisible(visible, restart, /* animate= */visible)
+    setVisible(visible, restart, animate = visible)
 
   /**
    * Changes the visibility with/without triggering the animation callbacks.

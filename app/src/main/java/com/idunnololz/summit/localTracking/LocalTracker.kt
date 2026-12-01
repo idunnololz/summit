@@ -3,6 +3,7 @@ package com.idunnololz.summit.localTracking
 import android.util.Log
 import com.idunnololz.summit.account.AccountManager
 import com.idunnololz.summit.actions.PendingActionsManager
+import com.idunnololz.summit.actions.PendingActionsManager.OnActionChangedListener
 import com.idunnololz.summit.api.utils.parentId
 import com.idunnololz.summit.coroutine.CoroutineScopeFactory
 import com.idunnololz.summit.lemmy.CommunityRef
@@ -38,7 +39,7 @@ class LocalTracker @Inject constructor(
   private var listeners: List<OnTrackingEventListener> = listOf()
 
   init {
-    pendingActionsManager.addActionCompleteListener(object : PendingActionsManager.OnActionChangedListener {
+    pendingActionsManager.addActionCompleteListener(object : OnActionChangedListener {
       override fun onActionAdded(action: LemmyAction) {}
 
       override fun onActionFailed(action: LemmyAction, reason: LemmyActionFailureReason) {}

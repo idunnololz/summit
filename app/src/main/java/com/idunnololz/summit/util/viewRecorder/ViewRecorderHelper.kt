@@ -11,7 +11,9 @@ import android.view.View
 import com.idunnololz.summit.coroutine.CoroutineScopeFactory
 import com.idunnololz.summit.fileprovider.FileProviderHelper
 import com.idunnololz.summit.util.gif.AnimatedGifEncoder
-import com.idunnololz.summit.util.viewRecorder.RecordingType.*
+import com.idunnololz.summit.util.viewRecorder.RecordingType.Gif
+import com.idunnololz.summit.util.viewRecorder.RecordingType.Mp4
+import com.idunnololz.summit.util.viewRecorder.RecordingType.Webm
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.BufferedOutputStream
 import java.io.File
@@ -301,16 +303,16 @@ class ViewRecorderHelper @Inject constructor(
 
     // bitrates from https://developer.android.com/media/optimize/sharing
     return when {
-      resolution < 306176 /* SD */ -> {
+      resolution < 306176 -> { // SD
         2_000_000
       }
-      resolution < 921600 /* 720p */ -> {
+      resolution < 921600 -> { // 720p
         8_000_000
       }
-      resolution < 2073600 /* 1080p */ -> {
+      resolution < 2073600 -> { // 1080p
         16_000_000
       }
-      else -> /* 4k or above */ {
+      else -> { // 4K or above
         20_000_000
       }
     }

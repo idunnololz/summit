@@ -2,6 +2,7 @@ package com.idunnololz.summit.preferences
 
 typealias GlobalLayoutMode = Int
 
+@Suppress("ktlint:standard:property-naming")
 object GlobalLayoutModes {
   const val Auto = 0
   const val SmallScreen = 1

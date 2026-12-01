@@ -3,5 +3,6 @@ package com.idunnololz.summit.util
 import com.idunnololz.summit.BuildConfig
 
 val isFdroidBuild: Boolean
-  @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions") // TARGET is set at compile time.
+  // TARGET is set at compile time.
+  @Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
   get() = BuildConfig.TARGET == "fdroid"

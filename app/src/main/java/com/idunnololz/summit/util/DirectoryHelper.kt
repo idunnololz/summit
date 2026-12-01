@@ -38,7 +38,7 @@ class DirectoryHelper @Inject constructor(
   val videosDir = File(context.filesDir, "videos")
 
   val listsDiskCache = CborDiskCache
-    .create(listsCacheDir, 1, 25L * 1024L * 1024L /* 25MB */)
+    .create(listsCacheDir, 1, 25L * 1024L * 1024L) // 25 MiB
 
   fun cleanup() {
     var purgedFiles = 0

@@ -143,11 +143,11 @@ class LinkMetadataHelper @Inject constructor(
 
     for (element in elements) {
       if (element.hasAttr("property")) {
-        val str_property = element.attr("property").trim()
-        if (str_property == "og:url") {
+        val propertyName = element.attr("property").trim()
+        if (propertyName == "og:url") {
           ogUrl = element.attr("content")
         }
-        if (str_property == "og:site_name") {
+        if (propertyName == "og:site_name") {
           siteName = element.attr("content")
         }
       }

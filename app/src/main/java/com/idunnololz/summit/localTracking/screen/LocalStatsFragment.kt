@@ -110,21 +110,24 @@ class LocalStatsFragment : BaseFragment<FragmentLocalStatsBinding>() {
           requireSummitActivity().showLocalTrackingEventsSettings()
         },
         onFrequentedCommunitiesClick = {
-          val direction = LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
-            LocalStatsListType.FrequentedCommunities,
-          )
+          val direction =
+            LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
+              LocalStatsListType.FrequentedCommunities,
+            )
           findNavController().navigateSafe(direction)
         },
         onFavoriteCommunitiesClick = {
-          val direction = LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
-            LocalStatsListType.FavoriteCommunities,
-          )
+          val direction =
+            LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
+              LocalStatsListType.FavoriteCommunities,
+            )
           findNavController().navigateSafe(direction)
         },
         onUserInteractionsClick = {
-          val direction = LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
-            LocalStatsListType.UserInteractions,
-          )
+          val direction =
+            LocalStatsFragmentDirections.actionLocalStatsFragmentToLocalStatsListFragment(
+              LocalStatsListType.UserInteractions,
+            )
           findNavController().navigateSafe(direction)
         },
       )

@@ -88,11 +88,11 @@ class ColorPickerView :
   lateinit var brightnessSlider: Slider
     private set
 
-  var _listener: OnColorPickedListener? = null
+  var onColorPickedListener: OnColorPickedListener? = null
   private var colorListener: ColorPickerViewListener = object : ColorListener {
     override fun onColorSelected(color: Int, fromUser: Boolean) {
       if (fromUser) {
-        _listener?.onColorPicked(this@ColorPickerView, color)
+        onColorPickedListener?.onColorPicked(this@ColorPickerView, color)
       }
     }
   }
@@ -442,7 +442,7 @@ class ColorPickerView :
   }
 
   override fun setListener(listener: OnColorPickedListener?) {
-    _listener = listener
+    onColorPickedListener = listener
   }
 
   override val colorPicker: ColorPicker

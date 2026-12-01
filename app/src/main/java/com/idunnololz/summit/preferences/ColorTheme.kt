@@ -2,6 +2,7 @@ package com.idunnololz.summit.preferences
 
 typealias ColorSchemeId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object ColorSchemes {
   const val Default: ColorSchemeId = 0
   const val Blue: ColorSchemeId = 1

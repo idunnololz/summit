@@ -29,7 +29,11 @@ import com.idunnololz.summit.databinding.MenuItemTitleBinding
 import com.idunnololz.summit.databinding.MenuItemWithSwitchBinding
 import com.idunnololz.summit.lemmy.CommunityRef
 import com.idunnololz.summit.main.ActivityInsets
-import com.idunnololz.summit.util.BottomMenu.Item.*
+import com.idunnololz.summit.util.BottomMenu.Item.DividerItem
+import com.idunnololz.summit.util.BottomMenu.Item.FooterItem
+import com.idunnololz.summit.util.BottomMenu.Item.MenuItemItem
+import com.idunnololz.summit.util.BottomMenu.Item.MenuItemWithSwitchItem
+import com.idunnololz.summit.util.BottomMenu.Item.TitleItem
 import com.idunnololz.summit.util.ext.getColorFromAttribute
 import com.idunnololz.summit.util.recyclerView.AdapterHelper
 

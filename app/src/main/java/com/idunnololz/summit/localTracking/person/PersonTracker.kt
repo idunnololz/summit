@@ -88,7 +88,7 @@ class PersonTracker @Inject constructor(
           }
 
           val entry = personTrackerDao.getEntry(userId, targetPersonId).firstOrNull()
-          val intermediateStatsByPerson: MutableMap<Long, MutableMap<Long, PersonIntermediateStats>> =
+          val intermediateStatsByPerson =
             if (entry == null) {
               mutableMapOf()
             } else {

@@ -2,6 +2,7 @@ package com.idunnololz.summit.preferences
 
 typealias CommentQuickActionId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object CommentQuickActionIds {
   const val Voting: CommentQuickActionId = 1
   const val Reply: CommentQuickActionId = 2

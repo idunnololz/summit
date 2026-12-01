@@ -62,6 +62,7 @@ class TemplateConverters(
   }
 }
 
+@Suppress("ktlint:standard:property-naming")
 object TemplateTypes {
   const val RegistrationApplicationRejection = 1
   const val Post = 2

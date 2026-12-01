@@ -2,6 +2,7 @@ package com.idunnololz.summit.preferences
 
 typealias PostActionId = Int
 
+@Suppress("ktlint:standard:property-naming")
 object PostGestureAction {
   const val None: PostActionId = 0
   const val Upvote: PostActionId = 1

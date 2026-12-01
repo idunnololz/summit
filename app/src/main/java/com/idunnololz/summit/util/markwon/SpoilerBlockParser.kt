@@ -56,7 +56,7 @@ class SpoilerBlockParser(
   class SpoilerBlockParserFactory : AbstractBlockParserFactory() {
 
     // Matches: ::: spoiler <title>
-    private val OPENING_PATTERN = Regex(""":::\s*spoiler\s+(.+)$""")
+    private val openingPattern = Regex(""":::\s*spoiler\s+(.+)$""")
 
     override fun tryStart(
       state: ParserState?,
@@ -64,7 +64,7 @@ class SpoilerBlockParser(
     ): BlockStart? {
       val line = state?.line?.toString()?.trim() ?: return BlockStart.none()
 
-      val match = OPENING_PATTERN.find(line) ?: return BlockStart.none()
+      val match = openingPattern.find(line) ?: return BlockStart.none()
       val title = match.groupValues[1].trim()
 
       return BlockStart.of(SpoilerBlockParser(title))
