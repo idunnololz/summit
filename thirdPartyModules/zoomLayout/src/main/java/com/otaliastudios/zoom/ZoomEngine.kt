@@ -8,7 +8,10 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewTreeObserver
-import com.otaliastudios.zoom.ZoomApi.*
+import com.otaliastudios.zoom.ZoomApi.AbsolutePan
+import com.otaliastudios.zoom.ZoomApi.RealZoom
+import com.otaliastudios.zoom.ZoomApi.Zoom
+import com.otaliastudios.zoom.ZoomApi.ZoomType
 import com.otaliastudios.zoom.internal.StateController
 import com.otaliastudios.zoom.internal.UpdatesDispatcher
 import com.otaliastudios.zoom.internal.gestures.PinchDetector

@@ -2,7 +2,11 @@ package com.otaliastudios.zoom.internal.movement
 
 import android.annotation.SuppressLint
 import android.view.Gravity
-import com.otaliastudios.zoom.*
+import com.otaliastudios.zoom.Alignment
+import com.otaliastudios.zoom.OverPanRangeProvider
+import com.otaliastudios.zoom.ScaledPoint
+import com.otaliastudios.zoom.ZoomApi
+import com.otaliastudios.zoom.ZoomEngine
 import com.otaliastudios.zoom.internal.matrix.MatrixController
 
 /**
@@ -57,10 +61,15 @@ internal class PanManager(
    * while max values are related to top-left.
    */
   internal fun computeStatus(horizontal: Boolean, output: Status) {
-    @ZoomApi.ScaledPan val currentPan = (if (horizontal) controller.scaledPanX else controller.scaledPanY).toInt()
-    val containerDim = (if (horizontal) controller.containerWidth else controller.containerHeight).toInt()
+    @ZoomApi.ScaledPan
+    val currentPan =
+      (if (horizontal) controller.scaledPanX else controller.scaledPanY).toInt()
+    val containerDim =
+      (if (horizontal) controller.containerWidth else controller.containerHeight).toInt()
 
-    @ZoomApi.ScaledPan val contentDim = (if (horizontal) controller.contentScaledWidth else controller.contentScaledHeight).toInt()
+    @ZoomApi.ScaledPan
+    val contentDim =
+      (if (horizontal) controller.contentScaledWidth else controller.contentScaledHeight).toInt()
     val fix = checkBounds(horizontal, false).toInt()
     val alignment = if (horizontal) {
       Alignment.getHorizontal(
@@ -120,7 +129,9 @@ internal class PanManager(
     @ZoomApi.ScaledPan val value = if (horizontal) controller.scaledPanX else controller.scaledPanY
     val containerSize = if (horizontal) controller.containerWidth else controller.containerHeight
 
-    @ZoomApi.ScaledPan val contentSize = if (horizontal) controller.contentScaledWidth else controller.contentScaledHeight
+    @ZoomApi.ScaledPan
+    val contentSize =
+      if (horizontal) controller.contentScaledWidth else controller.contentScaledHeight
     val overScrollable = if (horizontal) horizontalOverPanEnabled else verticalOverPanEnabled
 
     @ZoomApi.ScaledPan val overScroll = if (overScrollable && allowOverScroll) {

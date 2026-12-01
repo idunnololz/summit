@@ -1,6 +1,7 @@
 package com.otaliastudios.zoom.internal.matrix
 
-import com.otaliastudios.zoom.*
+import com.otaliastudios.zoom.AbsolutePoint
+import com.otaliastudios.zoom.ScaledPoint
 
 /**
  * Represents an update request.

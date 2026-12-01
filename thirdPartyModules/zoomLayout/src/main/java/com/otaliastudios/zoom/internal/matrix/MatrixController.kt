@@ -1,11 +1,18 @@
 package com.otaliastudios.zoom.internal.matrix
 
-import android.animation.*
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.graphics.Matrix
 import android.graphics.RectF
 import android.view.animation.AccelerateDecelerateInterpolator
-import com.otaliastudios.zoom.*
+import com.otaliastudios.zoom.AbsolutePoint
+import com.otaliastudios.zoom.ScaledPoint
+import com.otaliastudios.zoom.ZoomApi
+import com.otaliastudios.zoom.ZoomEngine
 import com.otaliastudios.zoom.internal.StateController
 import com.otaliastudios.zoom.internal.movement.PanManager
 import com.otaliastudios.zoom.internal.movement.ZoomManager

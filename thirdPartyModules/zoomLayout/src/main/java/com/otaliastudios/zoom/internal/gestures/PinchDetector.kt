@@ -184,13 +184,15 @@ internal class PinchDetector(
     }
 
     val x = when {
-      fixPan.x > 0 -> matrixController.containerWidth // content needs to be moved left, use the right border as target
+      // Move the content left, using the right border as the target.
+      fixPan.x > 0 -> matrixController.containerWidth
       fixPan.x < 0 -> 0F // content needs to move right, use the left border as target
       else -> matrixController.containerWidth / 2F // axis is not changed, use center as target
     }
 
     val y = when {
-      fixPan.y > 0 -> matrixController.containerHeight // content needs to be moved up, use the bottom border as target
+      // Move the content up, using the bottom border as the target.
+      fixPan.y > 0 -> matrixController.containerHeight
       fixPan.y < 0 -> 0F // content needs to move down, use the top border as target
       else -> matrixController.containerHeight / 2F // axis is not changed, use center as target
     }
