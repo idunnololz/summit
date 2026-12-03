@@ -217,11 +217,11 @@ dependencies {
   implementation(libs.avif)
   implementation(libs.viewpager2)
 
-  testImplementation("junit:junit:4.13.2")
+  testImplementation(libs.junit4)
   testImplementation("com.google.truth:truth:1.4.5")
   testImplementation(libs.mockk)
   testImplementation(libs.kotlinx.coroutines.test)
-  testImplementation("org.robolectric:robolectric:4.13")
+  testImplementation(libs.robolectric)
   testImplementation(libs.junit.ktx)
 
 //    debugImplementation("com.squareup.leakcanary:leakcanary-android:2.14")

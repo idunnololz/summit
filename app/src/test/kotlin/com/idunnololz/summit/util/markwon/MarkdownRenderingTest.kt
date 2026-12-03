@@ -25,7 +25,7 @@ class MarkdownRenderingTest {
     val markwon = Markwon.builder(context)
       .usePlugin(TablePlugin.create(context))
       .usePlugin(StrikethroughPlugin.create())
-      .usePlugin(LiteralHtmlPlugin)
+      .usePlugin(InlineHtmlFixerPlugin)
       .usePlugin(SimpleExtPlugin.create().addExtension(1, '^') { _, _ -> SuperScriptSpan() })
       .usePlugin(SimpleExtPlugin.create().addExtension(1, '~') { _, _ -> SubScriptSpan() })
       .build()

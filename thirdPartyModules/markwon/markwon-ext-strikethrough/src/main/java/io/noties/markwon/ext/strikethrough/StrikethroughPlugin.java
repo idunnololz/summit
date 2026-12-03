@@ -34,7 +34,9 @@ public class StrikethroughPlugin extends AbstractMarkwonPlugin {
 
     @Override
     public void configureParser(@NonNull Parser.Builder builder) {
-        builder.extensions(Collections.singleton(StrikethroughExtension.create()));
+        builder.extensions(Collections.singleton(StrikethroughExtension.builder()
+                .requireTwoTildes(true)
+                .build()));
     }
 
     @Override

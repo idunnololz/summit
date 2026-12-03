@@ -29,10 +29,10 @@ import com.idunnololz.summit.util.coil.CoilImagesPlugin.CoilStore
 import com.idunnololz.summit.util.ext.getColorCompat
 import com.idunnololz.summit.util.ext.getColorFromAttribute
 import com.idunnololz.summit.util.markwon.LemmyMentionsPlugin
+import com.idunnololz.summit.util.markwon.InlineHtmlFixerPlugin
 import com.idunnololz.summit.util.markwon.MatchedTextSpan
 import com.idunnololz.summit.util.markwon.SpoilerPlugin
 import com.idunnololz.summit.util.markwon.SubScriptSpan
-import com.idunnololz.summit.util.markwon.SummitInlineParser
 import com.idunnololz.summit.util.markwon.SuperScriptSpan
 import com.idunnololz.summit.util.markwon.updateHighlightTextData
 import io.noties.markwon.AbstractMarkwonPlugin
@@ -46,7 +46,6 @@ import io.noties.markwon.simple.ext.SimpleExtPlugin
 import java.util.regex.Pattern
 import javax.inject.Inject
 import javax.inject.Singleton
-import org.commonmark.parser.Parser
 
 @Singleton
 class LemmyTextHelper @Inject constructor(
@@ -406,16 +405,7 @@ class LemmyTextHelper @Inject constructor(
       .usePlugin(StrikethroughPlugin.create())
       .usePlugin(SpoilerPlugin())
       .usePlugin(LemmyMentionsPlugin())
-      .usePlugin(
-        object : AbstractMarkwonPlugin() {
-          override fun configureParser(builder: Parser.Builder) {
-            super.configureParser(builder)
-            builder.inlineParserFactory {
-              SummitInlineParser(it)
-            }
-          }
-        },
-      )
+      .usePlugin(InlineHtmlFixerPlugin)
       .usePlugin(
         SimpleExtPlugin.create().apply {
           addExtension(1, '^') { _, _ ->

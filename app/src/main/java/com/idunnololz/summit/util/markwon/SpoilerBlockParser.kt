@@ -5,6 +5,8 @@ import org.commonmark.node.CustomBlock
 import org.commonmark.node.Node
 import org.commonmark.node.Paragraph
 import org.commonmark.parser.InlineParser
+import org.commonmark.parser.SourceLine
+import org.commonmark.parser.SourceLines
 import org.commonmark.parser.block.AbstractBlockParser
 import org.commonmark.parser.block.AbstractBlockParserFactory
 import org.commonmark.parser.block.BlockContinue
@@ -29,7 +31,7 @@ class SpoilerBlockParser(
   override fun tryContinue(parserState: ParserState?): BlockContinue? {
     if (closed) return BlockContinue.none()
 
-    val line = parserState?.line ?: return BlockContinue.atIndex(parserState?.index ?: 0)
+    val line = parserState?.line?.content ?: return BlockContinue.atIndex(parserState?.index ?: 0)
     val trimmed = line.toString().trim()
 
     // Closing delimiter
@@ -48,7 +50,7 @@ class SpoilerBlockParser(
   override fun parseInlines(inlineParser: InlineParser?) {
     super.parseInlines(inlineParser)
     val textNode = Paragraph()
-    inlineParser?.parse(title, textNode)
+    inlineParser?.parse(SourceLines.of(SourceLine.of(title, null)), textNode)
 
     block.titleNode = textNode
   }
@@ -62,13 +64,14 @@ class SpoilerBlockParser(
       state: ParserState?,
       matchedBlockParser: MatchedBlockParser?,
     ): BlockStart? {
-      val line = state?.line?.toString()?.trim() ?: return BlockStart.none()
+      val line = state?.line?.content ?: return BlockStart.none()
 
-      val match = openingPattern.find(line) ?: return BlockStart.none()
+      val match = openingPattern.find(line.subSequence(state.index, line.length).trim())
+        ?: return BlockStart.none()
       val title = match.groupValues[1].trim()
 
       return BlockStart.of(SpoilerBlockParser(title))
-        .atIndex(state.index + line.length)
+        .atIndex(line.length)
     }
   }
 }

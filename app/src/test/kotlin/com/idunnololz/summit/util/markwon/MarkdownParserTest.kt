@@ -16,7 +16,7 @@ import org.junit.Test
 class MarkdownParserTest {
 
   private val parser = Parser.builder()
-    .apply(LiteralHtmlPlugin::configureParser)
+    .apply(InlineHtmlFixerPlugin::configureParser)
     .customBlockParserFactory(SpoilerBlockParser.SpoilerBlockParserFactory())
     .build()
 
