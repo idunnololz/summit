@@ -30,7 +30,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class ImageTest {
 
     @Test
-    public void test() {
+    public void GIVEN_an_image_with_alt_text_and_a_destination_WHEN_rendering_Markdown_THEN_an_image_span_covers_the_alt_text() {
 
         final String markdown = "![alt](#href)";
 

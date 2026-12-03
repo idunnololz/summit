@@ -31,7 +31,7 @@ import static org.mockito.Mockito.verify;
 public class MarkwonSpansFactoryImplTest {
 
     @Test
-    public void get_class() {
+    public void GIVEN_registered_and_unregistered_node_types_WHEN_getting_span_factories_THEN_only_the_registered_factory_is_returned() {
 
         // register one TextNode
         final MarkwonSpansFactoryImpl impl = new MarkwonSpansFactoryImpl(
@@ -45,7 +45,7 @@ public class MarkwonSpansFactoryImplTest {
     }
 
     @Test
-    public void require_class() {
+    public void GIVEN_registered_and_unregistered_node_types_WHEN_requiring_span_factories_THEN_the_missing_factory_throws() {
 
         // register one TextNode
         final MarkwonSpansFactoryImpl impl = new MarkwonSpansFactoryImpl(
@@ -64,7 +64,7 @@ public class MarkwonSpansFactoryImplTest {
     }
 
     @Test
-    public void builder() {
+    public void GIVEN_two_factories_WHEN_building_the_registry_THEN_both_are_available_for_their_node_types() {
         // all passed to builder will be in factory
 
         final SpanFactory text = mock(SpanFactory.class);
@@ -94,7 +94,7 @@ public class MarkwonSpansFactoryImplTest {
     }
 
     @Test
-    public void composite_span_factory() {
+    public void GIVEN_two_span_factories_WHEN_requesting_spans_from_their_composite_THEN_both_factories_contribute() {
         // validate that composite span factory returns (calls) all span-factories
 
         final SpanFactory first = mock(SpanFactory.class);
@@ -114,7 +114,7 @@ public class MarkwonSpansFactoryImplTest {
 
     @Test
     @Deprecated
-    public void builder_add_factory() {
+    public void GIVEN_factories_for_one_node_WHEN_using_addFactory_THEN_they_are_stored_in_registration_order() {
         // here is what we should validate:
         // * if we call addFactory and there is none already -> supplied factory
         // * if there is
@@ -149,7 +149,7 @@ public class MarkwonSpansFactoryImplTest {
     }
 
     @Test
-    public void builder_prepend_factory() {
+    public void GIVEN_factories_for_the_same_node_WHEN_prepending_factories_THEN_they_are_stored_in_registration_order() {
         // here is what we should validate:
         // * if we call prependFactory and there is none already -> supplied factory
         // * if there is
@@ -184,7 +184,7 @@ public class MarkwonSpansFactoryImplTest {
     }
 
     @Test
-    public void builder_append_factory() {
+    public void GIVEN_factories_for_the_same_node_WHEN_appending_factories_THEN_they_are_stored_in_reverse_registration_order() {
         // here is what we should validate:
         // * if we call appendFactory and there is none already -> supplied factory
         // * if there is

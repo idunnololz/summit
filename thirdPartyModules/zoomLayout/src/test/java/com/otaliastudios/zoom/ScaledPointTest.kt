@@ -7,7 +7,7 @@ import org.junit.jupiter.api.TestInstance
 class ScaledPointTest {
 
   @Test
-  fun `addition of points`() {
+  fun `GIVEN a scaled origin point and signed offsets WHEN adding the offsets THEN both coordinates are summed`() {
     var p = ScaledPoint()
     assert(p.x == 0F)
     assert(p.y == 0F)
@@ -24,7 +24,7 @@ class ScaledPointTest {
   }
 
   @Test
-  fun `subtraction of points`() {
+  fun `GIVEN a scaled point and signed offsets WHEN subtracting offsets THEN both coordinates are subtracted`() {
     var p = ScaledPoint()
     assert(p.x == 0F)
     assert(p.y == 0F)
@@ -41,7 +41,7 @@ class ScaledPointTest {
   }
 
   @Test
-  fun `negation of a point`() {
+  fun `GIVEN zero and nonzero scaled points WHEN negating them THEN each coordinate changes sign`() {
     var p = ScaledPoint()
 
     assert(p.x == 0F)
@@ -64,7 +64,7 @@ class ScaledPointTest {
   }
 
   @Test
-  fun `multiplication of a point with a factor`() {
+  fun `GIVEN scaled points and scale factors WHEN multiplying them THEN both coordinates are scaled`() {
     var p = ScaledPoint()
 
     assert(p.x == 0F)

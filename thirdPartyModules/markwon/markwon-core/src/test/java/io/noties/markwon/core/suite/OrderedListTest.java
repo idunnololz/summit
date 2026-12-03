@@ -23,7 +23,7 @@ public class OrderedListTest extends BaseSuiteTest {
    */
 
   @Test
-  public void nested() {
+  public void GIVEN_a_nested_ordered_list_WHEN_rendering_Markdown_THEN_the_item_numbers_and_nesting_are_preserved() {
 
     // wanted to use 1,2,3 as start numbers, but anything but `1` won't be treated as sub-list
 
@@ -48,7 +48,7 @@ public class OrderedListTest extends BaseSuiteTest {
       3. Third
    */
   @Test
-  public void two_spaces() {
+  public void GIVEN_ordered_items_with_shallow_indentation_WHEN_rendering_Markdown_THEN_the_list_stays_flat() {
     // just a regular flat-list (no sub-lists)
     // UPD: cannot have more than 3 spaces (0.29), now it is:
     // 1. First
@@ -87,7 +87,7 @@ public class OrderedListTest extends BaseSuiteTest {
   7. Seven
    */
   @Test
-  public void starts_with_5() {
+  public void GIVEN_an_ordered_list_starting_at_five_WHEN_rendering_Markdown_THEN_numbering_begins_at_five() {
 
     final Document document = document(
       span(ORDERED_LIST,
@@ -107,7 +107,7 @@ public class OrderedListTest extends BaseSuiteTest {
   }
 
   @Test
-  public void single() {
+  public void GIVEN_a_single_ordered_list_item_WHEN_rendering_Markdown_THEN_its_number_is_preserved() {
 
     final Document document = document(
       span(ORDERED_LIST,

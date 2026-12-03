@@ -16,7 +16,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class ThematicBreakTest extends BaseSuiteTest {
 
   @Test
-  public void single() {
+  public void GIVEN_common_thematic_break_markers_WHEN_rendering_Markdown_THEN_a_thematic_break_span_is_produced() {
 
     final Document document = document(
       span(THEMATIC_BREAK, text("\u00a0"))

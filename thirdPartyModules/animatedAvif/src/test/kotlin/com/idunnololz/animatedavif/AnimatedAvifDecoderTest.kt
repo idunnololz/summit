@@ -8,7 +8,7 @@ import org.junit.Test
 
 class AnimatedAvifDecoderTest {
   @Test
-  fun recognizesMajorAndCompatibleSequenceBrandsWithoutConsumingInput() {
+  fun `GIVEN major and compatible sequence brands WHEN probing AVIF THEN both match without consuming input`() {
     val major = fileTypeBox("avis", "avif", "msf1")
     val compatible = fileTypeBox("msf1", "miaf", "avis")
     val expected = compatible.clone().readByteString()
@@ -19,7 +19,7 @@ class AnimatedAvifDecoderTest {
   }
 
   @Test
-  fun recognizesSequenceBrandInExtendedSizeBox() {
+  fun `GIVEN an extended size box with a sequence brand WHEN probing AVIF THEN the compatible brand matches`() {
     val header = Buffer()
       .writeInt(1)
       .writeUtf8("ftyp")
@@ -32,7 +32,7 @@ class AnimatedAvifDecoderTest {
   }
 
   @Test
-  fun ignoresStillAvifOtherFormatsAndBrandsOutsideTheBox() {
+  fun `GIVEN still non AVIF and malformed headers WHEN detecting AVIF sequences THEN none are recognized`() {
     val truncated = Buffer().write(fileTypeBox("avif", "avis").readByteString(18))
     assertFalse(fileTypeBox("avif", "mif1").isAvifSequence())
     assertFalse(fileTypeBox("hevc", "msf1").isAvifSequence())

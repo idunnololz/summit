@@ -33,7 +33,7 @@ import static org.mockito.Mockito.when;
 public class MarkwonVisitorImplTest {
 
     @Test
-    public void clear() {
+    public void GIVEN_a_visitor_with_render_properties_and_a_builder_WHEN_clearing_the_visitor_THEN_both_are_cleared() {
         // clear method will clear renderProps and spannableBuilder
 
         final RenderProps renderProps = mock(RenderProps.class);
@@ -53,7 +53,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void ensure_new_line() {
+    public void GIVEN_empty_text_or_text_with_or_without_a_trailing_newline_WHEN_ensuring_a_newline_THEN_only_unterminated_text_gains_one() {
         // new line will be inserted if length > 0 && last character is not a new line
 
         final SpannableBuilder builder = new SpannableBuilder();
@@ -86,7 +86,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void force_new_line() {
+    public void GIVEN_a_visitor_with_a_text_builder_WHEN_forcing_newlines_THEN_every_call_appends_a_newline() {
         // force new line always add new-line
 
         final SpannableBuilder builder = new SpannableBuilder();
@@ -112,7 +112,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void all_known_nodes_visit_methods_are_overridden() {
+    public void GIVEN_the_CommonMark_visitor_interface_WHEN_inspecting_the_Markwon_visitor_THEN_every_visit_method_is_implemented() {
         // checks that all methods from Visitor (commonmark-java) interface are implemented
 
         final List<Method> methods = Ix.fromArray(Visitor.class.getDeclaredMethods())
@@ -139,7 +139,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void non_registered_nodes_children_visited() {
+    public void GIVEN_an_unregistered_node_with_a_child_WHEN_visiting_it_THEN_the_child_is_visited() {
         // if a node is encountered, but we have no registered visitor -> just visit children
         // (node.firstChild.accept)
 
@@ -161,7 +161,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void has_next() {
+    public void GIVEN_nodes_with_and_without_siblings_WHEN_checking_for_a_next_node_THEN_the_result_reflects_the_sibling() {
 
         final MarkwonVisitorImpl impl = new MarkwonVisitorImpl(
                 mock(MarkwonConfiguration.class),
@@ -178,7 +178,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void length() {
+    public void GIVEN_a_growing_text_builder_WHEN_getting_the_visitor_length_THEN_it_reflects_the_current_builder_length() {
         // redirects call to SpannableBuilder (no internal caching)
 
         final class BuilderImpl extends SpannableBuilder {
@@ -211,7 +211,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void set_spans_for_node() {
+    public void GIVEN_registered_and_unregistered_nodes_WHEN_setting_required_spans_THEN_a_missing_factory_throws() {
         // internally requests spanFactory via `require` call (thus throwing exception)
         // configuration.spansFactory().require(node).getSpans(configuration, renderProps)
 
@@ -245,7 +245,7 @@ public class MarkwonVisitorImplTest {
     }
 
     @Test
-    public void set_spans_for_node_optional() {
+    public void GIVEN_a_node_without_a_factory_WHEN_setting_optional_spans_THEN_no_spans_are_added() {
         // if spanFactory is not found -> nothing will happen (no spans will be applied)
 
         final MarkwonConfiguration configuration = mock(MarkwonConfiguration.class);

@@ -32,7 +32,7 @@ the code in multiline
    */
 
   @Test
-  public void test() {
+  public void GIVEN_mixed_inline_and_block_Markdown_WHEN_rendering_it_THEN_emphasis_quotes_headings_and_code_have_spans() {
 
     final Document document = document(
       text("First "),

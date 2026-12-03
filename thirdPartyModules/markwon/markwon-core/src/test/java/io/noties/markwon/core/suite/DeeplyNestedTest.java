@@ -21,7 +21,7 @@ public class DeeplyNestedTest extends BaseSuiteTest {
    */
 
   @Test
-  public void test() {
+  public void GIVEN_deeply_nested_Markdown_blocks_WHEN_rendering_Markdown_THEN_the_expected_nested_spans_are_applied() {
 
     final Document document = document(
       span(BOLD,

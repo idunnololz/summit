@@ -53,7 +53,7 @@ public class SyntaxHighlightTest {
     // note that bad behaviour is present on M (emulator/device/robolectric)
     // other SDKs are added to validate that they do not fail
     @Test
-    public void test() {
+    public void GIVEN_code_and_highlight_spans_WHEN_building_the_spanned_result_THEN_the_code_span_precedes_the_highlight_spans() {
 
         // code span must be first in the list, then should go highlight spans
         class Highlight {

@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 class ContentFiltersManagerTest {
 
   @Test
-  fun a() = runTest {
+  fun `GIVEN a whole word keyword filter WHEN checking a title containing the word THEN the title matches`() = runTest {
     val testDispatcher = StandardTestDispatcher(testScheduler)
     val fakeContentFiltersDao = FakeContentFilterDao(
       listOf(
@@ -48,7 +48,7 @@ class ContentFiltersManagerTest {
   }
 
   @Test
-  fun b() = runTest {
+  fun `GIVEN a literal bracketed keyword WHEN checking a title containing it THEN the title matches`() = runTest {
     val testDispatcher = StandardTestDispatcher(testScheduler)
     val fakeContentFiltersDao = FakeContentFilterDao(
       listOf(

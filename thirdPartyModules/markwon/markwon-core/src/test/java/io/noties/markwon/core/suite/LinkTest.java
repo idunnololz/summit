@@ -17,7 +17,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class LinkTest extends BaseSuiteTest {
 
   @Test
-  public void single() {
+  public void GIVEN_a_Markdown_link_WHEN_rendering_Markdown_THEN_a_link_span_retains_the_destination() {
 
     final Document document = document(
       span(LINK, args("href", "#href"), text("link"))

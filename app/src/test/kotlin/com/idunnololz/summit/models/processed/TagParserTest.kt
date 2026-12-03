@@ -6,7 +6,7 @@ import org.junit.Test
 class TagParserTest {
 
   @Test
-  fun `ad`() {
+  fun `GIVEN an empty title WHEN parsing tags THEN the title stays empty and no tags are returned`() {
     val title = ""
     val result = TagParser.parseTags(title)
 
@@ -15,7 +15,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `GIVEN title with no tags WHEN parseTags THEN no tags returned`() {
+  fun `GIVEN a title without tags WHEN parsing tags THEN the title is preserved and no tags are returned`() {
     val title = "asdf"
     val result = TagParser.parseTags(title)
 
@@ -24,7 +24,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `a`() {
+  fun `GIVEN an unmatched opening bracket WHEN parsing tags THEN the title is preserved and no tags are returned`() {
     val title = "[asdf"
     val result = TagParser.parseTags(title)
 
@@ -33,7 +33,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aa`() {
+  fun `GIVEN a stray closing bracket mid title WHEN parsing tags THEN the title stays intact and tags are empty`() {
     val title = "dfs]df"
     val result = TagParser.parseTags(title)
 
@@ -42,7 +42,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaa`() {
+  fun `GIVEN an unmatched trailing bracket WHEN parsing tags THEN the title is preserved and no tags are returned`() {
     val title = "dfsdf]"
     val result = TagParser.parseTags(title)
 
@@ -51,7 +51,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaa2`() {
+  fun `GIVEN unpaired brackets in a title WHEN parsing tags THEN the title is preserved and no tags are returned`() {
     val title = "d]fsd]f]asd[ad"
     val result = TagParser.parseTags(title)
 
@@ -60,7 +60,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaa`() {
+  fun `GIVEN tags at both ends of a title WHEN parsing tags THEN both tags and the trimmed title are returned`() {
     val title = "[aa] dfs [df]"
     val result = TagParser.parseTags(title)
 
@@ -69,7 +69,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaaa`() {
+  fun `GIVEN a title containing only a tag WHEN parsing tags THEN the tag and an empty title are returned`() {
     val title = "[abc]"
     val result = TagParser.parseTags(title)
 
@@ -78,7 +78,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaaa 32432 42`() {
+  fun `GIVEN a tag followed by an unmatched opening bracket WHEN parsing tags THEN the bracket remains in the title`() {
     val title = "[abc]["
     val result = TagParser.parseTags(title)
 
@@ -87,7 +87,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaaa 32432 422`() {
+  fun `GIVEN an unmatched closing bracket followed by a tag WHEN parsing tags THEN the bracket remains in the title`() {
     val title = "][abc]"
     val result = TagParser.parseTags(title)
 
@@ -96,7 +96,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaaa 32432 4232`() {
+  fun `GIVEN empty bracket pairs in a title WHEN parsing tags THEN the title stays intact and tags are empty`() {
     val title = "[]test[]test[]"
     val result = TagParser.parseTags(title)
 
@@ -105,7 +105,7 @@ class TagParserTest {
   }
 
   @Test
-  fun `aaaaa 32432 42321`() {
+  fun `GIVEN empty brackets at both ends WHEN parsing tags THEN the title and inner bracketed text are preserved`() {
     val title = "[][asdf]test[]test[asdf][]"
     val result = TagParser.parseTags(title)
 

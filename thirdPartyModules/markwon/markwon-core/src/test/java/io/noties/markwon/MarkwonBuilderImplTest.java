@@ -27,7 +27,7 @@ import static org.mockito.Mockito.verify;
 public class MarkwonBuilderImplTest {
 
     @Test
-    public void no_plugins_added_throws() {
+    public void GIVEN_a_builder_without_plugins_WHEN_building_Markwon_THEN_an_exception_is_thrown() {
         // there is no sense in having an instance with no plugins registered
 
         try {
@@ -39,7 +39,7 @@ public class MarkwonBuilderImplTest {
     }
 
     @Test
-    public void plugin_configured() {
+    public void GIVEN_a_registered_plugin_WHEN_building_Markwon_THEN_the_plugin_is_configured() {
         // verify that all configuration methods (applicable) are called
 
         final MarkwonPlugin plugin = mock(MarkwonPlugin.class);

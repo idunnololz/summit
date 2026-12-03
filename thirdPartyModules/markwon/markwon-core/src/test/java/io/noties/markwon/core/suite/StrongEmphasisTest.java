@@ -16,7 +16,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class StrongEmphasisTest extends BaseSuiteTest {
 
   @Test
-  public void single() {
+  public void GIVEN_double_asterisk_and_double_underscore_emphasis_WHEN_rendering_Markdown_THEN_a_bold_span_covers_each_example() {
 
     final Document document = document(
       span(BOLD, text("bold"))

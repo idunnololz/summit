@@ -16,7 +16,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class EmphasisTest extends BaseSuiteTest {
 
   @Test
-  public void single() {
+  public void GIVEN_asterisk_and_underscore_emphasis_WHEN_rendering_Markdown_THEN_an_italic_span_covers_each_example() {
 
     final Document document = document(span(ITALIC, text("italic")));
 

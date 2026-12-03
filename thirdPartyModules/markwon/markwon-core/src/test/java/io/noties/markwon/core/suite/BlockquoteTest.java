@@ -22,7 +22,7 @@ public class BlockquoteTest extends BaseSuiteTest {
    */
 
   @Test
-  public void nested() {
+  public void GIVEN_nested_blockquotes_WHEN_rendering_Markdown_THEN_quote_spans_preserve_their_nesting() {
 
     final Document document = document(
       span(BLOCK_QUOTE,
@@ -37,7 +37,7 @@ public class BlockquoteTest extends BaseSuiteTest {
   }
 
   @Test
-  public void single() {
+  public void GIVEN_a_single_blockquote_WHEN_rendering_Markdown_THEN_a_quote_span_covers_the_quoted_text() {
 
     final Document document = document(
       span(BLOCK_QUOTE, text("blockquote")));

@@ -28,7 +28,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void uses_dimensions_and_image_size_from_drawable() {
+    public void GIVEN_a_drawable_with_canvas_and_text_dimensions_WHEN_resolving_its_image_size_THEN_both_dimensions_determine_the_bounds() {
         final ImageSize imageSize = new ImageSize(
                 new ImageSize.Dimension(50.F, UNIT_PERCENT),
                 new ImageSize.Dimension(2.F, UNIT_EM));
@@ -44,14 +44,14 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void no_image_size() {
+    public void GIVEN_an_image_that_fits_with_no_requested_size_WHEN_resolving_its_size_THEN_the_original_bounds_are_retained() {
         // no image size returns image original bounds
         final Rect rect = new Rect(0, 0, 15, 43);
         assertEquals(rect, def.resolveImageSize(null, rect, 15, Float.NaN));
     }
 
     @Test
-    public void no_image_size_width_greater_than_canvas() {
+    public void GIVEN_an_image_wider_than_the_canvas_with_no_requested_size_WHEN_resolving_its_size_THEN_it_scales_down_to_the_canvas() {
         // image must be scaled (with ratio) wo fit canvas width
         final Rect rect = new Rect(0, 0, 10, 20);
         assertEquals(
@@ -66,7 +66,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void height_percent_not_used() {
+    public void GIVEN_a_percentage_height_without_a_width_WHEN_resolving_image_size_THEN_the_original_bounds_are_retained() {
         final Rect rect = new Rect(1, 2, 3, 4);
         assertEquals(
                 rect,
@@ -80,7 +80,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void width_percent_scales_keeps_ratio() {
+    public void GIVEN_a_percentage_width_WHEN_resolving_image_size_THEN_it_scales_to_the_canvas_and_keeps_the_aspect_ratio() {
         final Rect rect = new Rect(0, 0, 10, 20);
         assertEquals(
                 new Rect(0, 0, 50, 100),
@@ -94,7 +94,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void unknown_dimension_considered_absolute() {
+    public void GIVEN_dimensions_with_unknown_units_WHEN_resolving_image_size_THEN_the_dimensions_are_treated_as_pixels() {
         final Rect rect = new Rect(0, 0, 22, 33);
         assertEquals(
                 new Rect(0, 0, 7, 9),
@@ -108,7 +108,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void width_height_text_size_relative() {
+    public void GIVEN_width_and_height_in_em_units_WHEN_resolving_image_size_THEN_both_dimensions_scale_with_text_size() {
         final Rect rect = new Rect(0, 0, 100, 200);
         assertEquals(
                 new Rect(0, 0, 20, 40),
@@ -122,7 +122,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void width_text_size_relative_height_keeps_ratio() {
+    public void GIVEN_only_a_width_in_em_units_WHEN_resolving_image_size_THEN_the_width_scales_with_text_size_and_keeps_the_aspect_ratio() {
         final Rect rect = new Rect(0, 0, 15, 30);
         assertEquals(
                 new Rect(0, 0, 10, 20),
@@ -136,7 +136,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void absolute_height_keeps_width_ratio() {
+    public void GIVEN_only_an_absolute_height_WHEN_resolving_image_size_THEN_the_width_follows_the_aspect_ratio() {
         final Rect rect = new Rect(0, 0, 50, 25);
         assertEquals(
                 new Rect(0, 0, 100, 50),
@@ -150,7 +150,7 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void relative_text_size_height_keeps_width_ratio() {
+    public void GIVEN_only_a_height_in_em_units_WHEN_resolving_image_size_THEN_the_height_scales_with_text_size_and_keeps_the_aspect_ratio() {
         final Rect rect = new Rect(0, 0, 4, 12);
         assertEquals(
                 new Rect(0, 0, 10, 30),

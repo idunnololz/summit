@@ -19,7 +19,7 @@ import static org.junit.Assert.assertEquals;
 public class LinkifyPluginTest {
 
     @Test
-    public void compatLinkificationPreservesOffsetsAlongsideMarkdownLinksAndCode() {
+    public void GIVEN_plain_URLs_email_Markdown_links_and_code_WHEN_rendering_with_compat_linkification_THEN_only_the_expected_links_receive_spans_at_their_offsets() {
         final Markwon markwon = Markwon.builder(RuntimeEnvironment.getApplication())
                 .usePlugin(LinkifyPlugin.Companion.create(Linkify.WEB_URLS | Linkify.EMAIL_ADDRESSES, true))
                 .build();
@@ -35,7 +35,7 @@ public class LinkifyPluginTest {
     }
 
     @Test
-    public void webOnlyMaskLeavesEmailUnlinked() {
+    public void GIVEN_a_bare_email_and_URL_WHEN_rendering_with_the_web_only_mask_THEN_only_the_URL_is_linked() {
         final Markwon markwon = Markwon.builder(RuntimeEnvironment.getApplication())
                 .usePlugin(LinkifyPlugin.Companion.create(Linkify.WEB_URLS, true))
                 .build();

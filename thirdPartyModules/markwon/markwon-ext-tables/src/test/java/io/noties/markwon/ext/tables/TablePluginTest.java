@@ -21,14 +21,14 @@ import static org.junit.Assert.assertEquals;
 public class TablePluginTest {
 
     @Test
-    public void rendersAlignedCellsWithInlineLinksAndEscapedPipes() {
+    public void GIVEN_an_aligned_table_with_an_indented_row_WHEN_rendering_Markdown_THEN_cell_content_and_spans_are_preserved() {
         final Markwon markwon = Markwon.builder(RuntimeEnvironment.getApplication())
                 .usePlugin(TablePlugin.create(RuntimeEnvironment.getApplication()))
                 .build();
 
         final Spanned rendered = markwon.toMarkdown(
                 "Before\n\n| Name | Count | Note |\n| :--- | :---: | ---: |\n"
-                        + "| [item](https://example.org) | 2 | x\\|y |\n\nAfter");
+                        + "  | [item](https://example.org) | 2 | x\\|y |\n\nAfter");
 
         final TableSpan[] tables = rendered.getSpans(0, rendered.length(), TableSpan.class);
         final TableRowSpan[] rows = rendered.getSpans(0, rendered.length(), TableRowSpan.class);

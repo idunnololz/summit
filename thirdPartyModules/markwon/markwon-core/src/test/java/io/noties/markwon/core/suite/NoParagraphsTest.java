@@ -20,7 +20,7 @@ public class NoParagraphsTest extends BaseSuiteTest {
    */
 
   @Test
-  public void test() {
+  public void GIVEN_two_plain_paragraphs_WHEN_rendering_without_a_paragraph_factory_THEN_text_is_separated_by_a_blank_line() {
 
     final Document document = document(
       text("This could be a paragraph"),

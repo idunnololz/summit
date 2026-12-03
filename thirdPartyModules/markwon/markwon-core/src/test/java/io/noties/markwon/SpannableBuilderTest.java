@@ -34,7 +34,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void position_invalid() {
+    public void GIVEN_invalid_span_positions_WHEN_validating_them_THEN_they_are_rejected() {
 
         final Position[] positions = {
                 Position.of(0, 0, 0),
@@ -53,7 +53,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void position_valid() {
+    public void GIVEN_valid_span_positions_WHEN_validating_them_THEN_they_are_accepted() {
 
         final Position[] positions = {
                 Position.of(1, 0, 1),
@@ -69,7 +69,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void get_spans() {
+    public void GIVEN_spans_across_several_positions_WHEN_querying_text_ranges_THEN_overlapping_spans_are_returned() {
 
         // all spans that overlap with specified range or spans that include it fully -> should be returned
 
@@ -119,7 +119,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void get_spans_out_of_range() {
+    public void GIVEN_adjacent_spans_WHEN_querying_a_subrange_THEN_spans_touching_only_its_boundaries_are_excluded() {
 
         // let's test that if span.start >= range.start -> it will be less than range.end
         // if span.end <= end -> it will be greater than range.start
@@ -164,7 +164,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void set_spans_position_invalid() {
+    public void GIVEN_invalid_span_ranges_WHEN_setting_spans_THEN_no_spans_are_added() {
         // if supplied position is invalid, no spans should be added
 
         builder.append('0');
@@ -177,7 +177,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void set_spans_single() {
+    public void GIVEN_one_span_and_a_valid_range_WHEN_setting_spans_THEN_the_span_is_added() {
         // single span as `spans` argument correctly added
 
         builder.append('0');
@@ -193,7 +193,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void set_spans_array_detected() {
+    public void GIVEN_an_array_of_spans_WHEN_setting_spans_THEN_every_span_is_added() {
         // if supplied `spans` argument is an array -> it should be expanded
 
         builder.append('0');
@@ -217,7 +217,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void set_spans_array_of_arrays() {
+    public void GIVEN_nested_arrays_of_spans_WHEN_setting_spans_THEN_the_arrays_are_flattened() {
         // if array of arrays is supplied -> it won't be expanded to single elements
 
         builder.append('0');
@@ -252,7 +252,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void set_spans_null() {
+    public void GIVEN_null_spans_WHEN_setting_spans_THEN_no_spans_are_added() {
         // if `spans` argument is null, then nothing will be added
 
         builder.append('0');
@@ -265,7 +265,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void spans_reversed() {
+    public void GIVEN_spans_added_in_sequence_WHEN_building_the_spanned_text_THEN_span_order_is_reversed() {
         // resulting SpannableStringBuilder should have spans reversed
 
         final Object[] spans = {
@@ -287,7 +287,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void append_spanned_normal() {
+    public void GIVEN_regular_spanned_text_WHEN_appending_and_building_it_THEN_text_is_retained_and_spans_are_reversed() {
         // #append is called with regular Spanned content -> spans should be added in reverse
 
         final SpannableStringBuilder ssb = new SpannableStringBuilder();
@@ -315,7 +315,7 @@ public class SpannableBuilderTest {
     }
 
     @Test
-    public void append_spanned_reversed() {
+    public void GIVEN_already_reversed_spanned_text_WHEN_appending_and_building_it_THEN_its_span_order_is_retained() {
         // #append is called with reversed spanned content -> spans should be added as-are
 
         final SpannableBuilder spannableBuilder = new SpannableBuilder();

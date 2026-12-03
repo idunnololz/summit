@@ -12,7 +12,7 @@ import static org.junit.Assert.assertEquals;
 public class AbstractMarkwonPluginTest {
 
     @Test
-    public void process_markdown() {
+    public void GIVEN_Markdown_and_the_base_plugin_WHEN_preprocessing_the_Markdown_THEN_the_input_is_returned() {
         // returns supplied argument (no-op)
 
         final String[] input = {

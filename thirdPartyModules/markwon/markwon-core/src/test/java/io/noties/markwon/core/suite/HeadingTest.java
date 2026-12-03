@@ -17,7 +17,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class HeadingTest extends BaseSuiteTest {
 
   @Test
-  public void single_headings() {
+  public void GIVEN_headings_at_each_level_WHEN_rendering_Markdown_THEN_heading_spans_retain_their_levels() {
 
     final int[] levels = {1, 2, 3, 4, 5, 6};
 

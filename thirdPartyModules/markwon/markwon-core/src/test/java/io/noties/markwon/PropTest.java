@@ -34,7 +34,7 @@ public class PropTest {
     }
 
     @Test
-    public void methods_redirected_get() {
+    public void GIVEN_a_property_and_render_properties_WHEN_getting_its_value_THEN_the_lookup_delegates_to_render_properties() {
 
         prop.get(props);
 
@@ -42,7 +42,7 @@ public class PropTest {
     }
 
     @Test
-    public void methods_redirected_get_with_default() {
+    public void GIVEN_a_property_and_a_default_value_WHEN_getting_its_value_THEN_the_lookup_delegates_with_the_default() {
 
         prop.get(props, false);
 
@@ -50,7 +50,7 @@ public class PropTest {
     }
 
     @Test
-    public void methods_redirected_require() {
+    public void GIVEN_a_property_and_render_properties_WHEN_requiring_its_value_THEN_the_lookup_delegates_to_render_properties() {
         // require is a bit different as `require` has no place in renderProps
         // instead a Prop will throw an exception if requested prop is not in props
 
@@ -62,7 +62,7 @@ public class PropTest {
     }
 
     @Test
-    public void methods_redirected_set() {
+    public void GIVEN_a_property_and_a_value_WHEN_setting_the_value_THEN_the_update_delegates_to_render_properties() {
 
         prop.set(props, true);
 
@@ -70,7 +70,7 @@ public class PropTest {
     }
 
     @Test
-    public void methods_redirected_clear() {
+    public void GIVEN_a_property_and_render_properties_WHEN_clearing_the_property_THEN_the_removal_delegates_to_render_properties() {
 
         prop.clear(props);
 
@@ -78,7 +78,7 @@ public class PropTest {
     }
 
     @Test
-    public void require() {
+    public void GIVEN_an_unset_property_WHEN_requiring_its_value_THEN_a_null_pointer_exception_is_thrown() {
 
         try {
             prop.require(props);
@@ -89,7 +89,7 @@ public class PropTest {
     }
 
     @Test
-    public void has_hashcode_and_equals() {
+    public void GIVEN_the_Prop_class_WHEN_inspecting_it_THEN_it_declares_equals_and_hashCode() {
         try {
             Prop.class.getDeclaredMethod("hashCode");
             Prop.class.getDeclaredMethod("equals", Object.class);

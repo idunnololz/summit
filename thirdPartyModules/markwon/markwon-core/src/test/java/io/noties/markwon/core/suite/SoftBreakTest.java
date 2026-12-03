@@ -15,7 +15,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class SoftBreakTest extends BaseSuiteTest {
 
   @Test
-  public void test() {
+  public void GIVEN_soft_line_breaks_WHEN_rendering_Markdown_THEN_spaces_join_the_lines() {
 
     final Document document = document(
       text("First line "),

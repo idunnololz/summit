@@ -7,7 +7,7 @@ import org.junit.jupiter.api.TestInstance
 class AbsolutePointTest {
 
   @Test
-  fun `addition of points`() {
+  fun `GIVEN an absolute origin point and signed offsets WHEN adding the offsets THEN both coordinates are summed`() {
     var p = AbsolutePoint()
     assert(p.x == 0F)
     assert(p.y == 0F)
@@ -24,7 +24,7 @@ class AbsolutePointTest {
   }
 
   @Test
-  fun `subtraction of points`() {
+  fun `GIVEN an absolute point and signed offsets WHEN subtracting offsets THEN both coordinates are subtracted`() {
     var p = AbsolutePoint()
     assert(p.x == 0F)
     assert(p.y == 0F)
@@ -41,7 +41,7 @@ class AbsolutePointTest {
   }
 
   @Test
-  fun `negation of a point`() {
+  fun `GIVEN zero and nonzero absolute points WHEN negating them THEN each coordinate changes sign`() {
     var p = AbsolutePoint()
 
     assert(p.x == 0F)
@@ -64,7 +64,7 @@ class AbsolutePointTest {
   }
 
   @Test
-  fun `multiplication of a point with a factor`() {
+  fun `GIVEN absolute points and scale factors WHEN multiplying them THEN both coordinates are scaled`() {
     var p = AbsolutePoint()
 
     assert(p.x == 0F)

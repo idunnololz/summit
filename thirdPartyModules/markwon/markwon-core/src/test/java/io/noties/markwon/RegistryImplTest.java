@@ -25,7 +25,7 @@ import static org.mockito.Mockito.mock;
 public class RegistryImplTest {
 
     @Test
-    public void single_plugin_requires_self() {
+    public void GIVEN_a_plugin_that_requires_itself_WHEN_configuring_plugins_THEN_the_dependency_cycle_is_rejected() {
         // detect recursive require
 
         final class Plugin extends AbstractMarkwonPlugin {
@@ -46,7 +46,7 @@ public class RegistryImplTest {
     }
 
     @Test
-    public void plugins_dependency_cycle() {
+    public void GIVEN_plugins_with_circular_dependencies_WHEN_configuring_plugins_THEN_the_dependency_cycle_is_rejected() {
 
         final Map<String, Class<? extends MarkwonPlugin>> map = new HashMap<>();
 
@@ -90,7 +90,7 @@ public class RegistryImplTest {
     }
 
     @Test
-    public void plugins_no_dependency_cycle() {
+    public void GIVEN_plugins_with_acyclic_dependencies_WHEN_configuring_plugins_THEN_configuration_succeeds() {
 
         final class C extends AbstractMarkwonPlugin {
         }
@@ -116,7 +116,7 @@ public class RegistryImplTest {
     }
 
     @Test
-    public void dependency_not_satisfied() {
+    public void GIVEN_a_missing_plugin_dependency_WHEN_configuring_plugins_THEN_the_exception_names_the_missing_plugin() {
         // when require is called for plugin not added
 
         final class A extends AbstractMarkwonPlugin {
@@ -142,7 +142,7 @@ public class RegistryImplTest {
     }
 
     @Test
-    public void core_plugin_first() {
+    public void GIVEN_a_registry_containing_the_core_plugin_WHEN_processing_plugins_THEN_core_comes_first() {
         // if core-plugin is present, hen it should be the first one
 
         final CorePlugin plugin = CorePlugin.create();
@@ -159,7 +159,7 @@ public class RegistryImplTest {
     }
 
     @Test
-    public void correct_order() {
+    public void GIVEN_plugins_with_dependencies_WHEN_processing_plugins_THEN_dependencies_come_before_their_dependents() {
 
         final class A extends AbstractMarkwonPlugin {
         }

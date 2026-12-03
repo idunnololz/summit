@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 public class LinkResolverDefTest {
 
     @Test
-    public void no_scheme_https() {
+    public void GIVEN_a_link_without_a_scheme_WHEN_opening_the_link_THEN_the_intent_uses_HTTPS() {
         // when supplied url doesn't have scheme fallback to `https`
 
         // must be => `https://www.markw.on
@@ -40,7 +40,7 @@ public class LinkResolverDefTest {
     }
 
     @Test
-    public void scheme_present() {
+    public void GIVEN_a_link_with_a_scheme_WHEN_opening_the_link_THEN_the_intent_preserves_the_scheme() {
         // when scheme is present, it won't be touched
 
         final String link = "whatnot://hey/ho";

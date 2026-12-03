@@ -29,7 +29,7 @@ public class CodeTest extends BaseSuiteTest {
    */
 
   @Test
-  public void multiple_blocks() {
+  public void GIVEN_several_code_blocks_WHEN_rendering_Markdown_THEN_each_block_has_a_separate_multiline_code_span() {
 
     final Document document = document(
       span(CODE,
@@ -49,7 +49,7 @@ public class CodeTest extends BaseSuiteTest {
   }
 
   @Test
-  public void single() {
+  public void GIVEN_inline_code_WHEN_rendering_Markdown_THEN_a_padded_single_line_code_span_is_applied() {
 
     final Document document = document(
       span(CODE, args("multiline", false), text("\u00a0code\u00a0"))
@@ -59,7 +59,7 @@ public class CodeTest extends BaseSuiteTest {
   }
 
   @Test
-  public void single_block() {
+  public void GIVEN_one_code_block_WHEN_rendering_Markdown_THEN_a_padded_multiline_code_span_is_applied() {
 
     final Document document = document(
       span(CODE, args("multiline", true), text("\u00a0\ncode block\n\u00a0"))

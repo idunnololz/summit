@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
 class AaaListTest {
 
   @Test
-  fun aaaa() = runTest {
+  fun `GIVEN listed and unlisted names WHEN checking membership THEN only the listed name matches`() = runTest {
     assertThat(AaaList.isInList("Alessio")).isTrue()
     assertThat(AaaList.isInList("Aaaa")).isFalse()
   }

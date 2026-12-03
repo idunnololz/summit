@@ -17,7 +17,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class UnOrderedListTest extends BaseSuiteTest {
 
   @Test
-  public void single() {
+  public void GIVEN_a_single_bullet_item_WHEN_rendering_Markdown_THEN_a_level_zero_bullet_span_is_applied() {
 
     final Document document = document(
       span(UN_ORDERED_LIST, args("level", 0), text("ul"))
@@ -27,7 +27,7 @@ public class UnOrderedListTest extends BaseSuiteTest {
   }
 
   @Test
-  public void test() {
+  public void GIVEN_a_nested_bullet_list_WHEN_rendering_Markdown_THEN_bullet_spans_preserve_their_nesting() {
     /*
      * First
      * Second
@@ -50,7 +50,7 @@ public class UnOrderedListTest extends BaseSuiteTest {
   }
 
   @Test
-  public void levels() {
+  public void GIVEN_separate_bullet_lists_of_different_depths_WHEN_rendering_Markdown_THEN_bullet_spans_retain_the_expected_levels() {
 
     /*
      * First

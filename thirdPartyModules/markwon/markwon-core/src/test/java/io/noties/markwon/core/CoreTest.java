@@ -29,7 +29,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class CoreTest {
 
     @Test
-    public void bold_italic() {
+    public void GIVEN_nested_bold_and_italic_markup_WHEN_rendering_Markdown_THEN_both_spans_cover_the_expected_text() {
 
         final String input = "**_bold italic_**";
         final TestSpan.Document document = document(

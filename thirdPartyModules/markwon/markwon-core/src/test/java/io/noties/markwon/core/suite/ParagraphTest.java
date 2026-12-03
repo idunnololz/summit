@@ -22,7 +22,7 @@ public class ParagraphTest extends BaseSuiteTest {
    */
 
   @Test
-  public void test() {
+  public void GIVEN_multiple_Markdown_paragraphs_WHEN_rendering_Markdown_THEN_separate_paragraph_spans_are_applied() {
 
     final Document document = document(
       span(PARAGRAPH,

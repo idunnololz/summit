@@ -38,7 +38,7 @@ import static org.mockito.Mockito.verify;
 public class StrikethroughPluginTest {
 
     @Test
-    public void plugin_parser_extension_registered() {
+    public void GIVEN_the_strikethrough_plugin_WHEN_configuring_the_parser_THEN_the_GFM_extension_is_registered() {
         // configure parser is called with proper parser extension
 
         final StrikethroughPlugin plugin = StrikethroughPlugin.create();
@@ -59,7 +59,7 @@ public class StrikethroughPluginTest {
     }
 
     @Test
-    public void plugin_span_factory_registered() {
+    public void GIVEN_the_strikethrough_plugin_WHEN_configuring_span_factories_THEN_the_factory_creates_strikethrough_spans() {
         // strikethrough has proper spanFactory registered
 
         final StrikethroughPlugin plugin = StrikethroughPlugin.create();
@@ -75,7 +75,7 @@ public class StrikethroughPluginTest {
     }
 
     @Test
-    public void plugin_node_visitor_registered() {
+    public void GIVEN_the_strikethrough_plugin_WHEN_configuring_the_visitor_THEN_a_strikethrough_node_visitor_is_registered() {
         // visit has strikethrough node visitor registered
 
         final StrikethroughPlugin plugin = StrikethroughPlugin.create();
@@ -92,7 +92,7 @@ public class StrikethroughPluginTest {
     }
 
     @Test
-    public void markdown() {
+    public void GIVEN_two_struck_phrases_WHEN_rendering_Markdown_THEN_strikethrough_spans_cover_both_phrases() {
 
         final String input = "Hello ~~strike~~ and ~~through~~";
 

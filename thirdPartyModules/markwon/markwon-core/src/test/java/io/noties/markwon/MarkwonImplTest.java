@@ -42,7 +42,7 @@ import static org.mockito.Mockito.when;
 public class MarkwonImplTest {
 
     @Test
-    public void parse_calls_plugin_process_markdown() {
+    public void GIVEN_a_preprocessing_plugin_WHEN_parsing_Markdown_THEN_the_plugin_receives_the_input() {
 
         final MarkwonPlugin plugin = mock(MarkwonPlugin.class);
         final MarkwonImpl impl = new MarkwonImpl(
@@ -61,7 +61,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void parse_markwon_processed() {
+    public void GIVEN_two_preprocessing_plugins_WHEN_parsing_Markdown_THEN_the_parser_receives_their_combined_output() {
 
         final Parser parser = mock(Parser.class);
 
@@ -91,7 +91,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void render_calls_plugins() {
+    public void GIVEN_a_plugin_and_a_node_WHEN_rendering_the_node_THEN_plugin_hooks_run_before_and_after_the_visit() {
         // before parsing each plugin is called `configureRenderProps` and `beforeRender`
         // after parsing each plugin is called `afterRender`
 
@@ -142,7 +142,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void render_clears_visitor() {
+    public void GIVEN_a_visitor_from_the_factory_WHEN_rendering_a_node_THEN_the_visitor_is_used_without_clearing_it() {
         // each render call should have empty-state visitor (no previous rendering info)
 
         final MarkwonVisitorFactory visitorFactory = mock(MarkwonVisitorFactory.class);
@@ -168,7 +168,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void render_props() {
+    public void GIVEN_a_plugin_with_render_properties_WHEN_rendering_a_node_THEN_configured_properties_stay_available() {
         // render props are configured properly and cleared after render function
 
         final MarkwonVisitorFactory visitorFactory = mock(MarkwonVisitorFactory.class);
@@ -223,7 +223,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void set_parsed_markdown() {
+    public void GIVEN_a_text_view_and_a_plugin_WHEN_setting_parsed_Markdown_THEN_hooks_run_around_the_editable_text_update() {
         // calls `beforeSetText` on plugins
         // calls `TextView#setText(text, BUFFER_TYPE)`
         // calls `afterSetText` on plugins
@@ -269,7 +269,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void has_plugin() {
+    public void GIVEN_registered_and_unregistered_plugins_WHEN_checking_for_plugins_THEN_registered_types_and_supertypes_are_found() {
 
         final class First extends AbstractMarkwonPlugin {
         }
@@ -299,7 +299,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void text_setter() {
+    public void GIVEN_a_custom_text_setter_WHEN_setting_parsed_Markdown_THEN_the_setter_receives_the_view_text_buffer_type_and_callback() {
 
         final Markwon.TextSetter textSetter = mock(Markwon.TextSetter.class);
         final MarkwonPlugin plugin = mock(MarkwonPlugin.class);
@@ -341,7 +341,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void require_plugin_throws() {
+    public void GIVEN_a_requested_plugin_that_is_absent_WHEN_requiring_the_plugin_THEN_the_exception_names_the_missing_type() {
         // if plugin is `required`, but it's not added -> an exception is thrown
 
         final class NotPresent extends AbstractMarkwonPlugin {
@@ -372,7 +372,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void plugins_unmodifiable() {
+    public void GIVEN_a_mutable_input_plugin_list_WHEN_getting_Markwon_plugins_THEN_the_returned_copy_is_unmodifiable() {
         // returned plugins list must not be modifiable
 
         // modifiable list (created from Arrays.asList -> which returns non)
@@ -408,7 +408,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void fallback_to_raw() {
+    public void GIVEN_empty_rendering_with_raw_fallback_enabled_WHEN_converting_Markdown_THEN_the_raw_input_is_returned() {
         final String md = "*";
 
         final MarkwonImpl impl = new MarkwonImpl(
@@ -427,7 +427,7 @@ public class MarkwonImplTest {
     }
 
     @Test
-    public void fallback_to_raw_false() {
+    public void GIVEN_empty_rendering_with_raw_fallback_disabled_WHEN_converting_Markdown_THEN_the_result_is_empty() {
         final String md = "*";
 
         final MarkwonImpl impl = new MarkwonImpl(

@@ -37,7 +37,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void no_dimensions_await() {
+    public void GIVEN_a_result_without_known_canvas_dimensions_WHEN_supplying_dimensions_THEN_the_result_bounds_are_resolved() {
         // when drawable have no known dimensions yet, it will await for them
 
         final AsyncDrawable drawable = new AsyncDrawable("",
@@ -63,7 +63,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void previous_result_detached() {
+    public void GIVEN_an_existing_drawable_result_WHEN_replacing_it_THEN_the_old_callback_is_detached_and_the_new_one_is_attached() {
         // when result is present it will be detached (setCallback(null))
 
         final AsyncDrawable drawable = new AsyncDrawable("",
@@ -86,7 +86,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void placeholder_no_bounds_no_intrinsic_bounds() {
+    public void GIVEN_a_placeholder_with_no_bounds_or_intrinsic_size_WHEN_creating_a_drawable_THEN_the_placeholder_receives_nonempty_bounds() {
         // when there is a placeholder and its
         // * bounds are empty
         // * intrinsic bounds are empty
@@ -124,7 +124,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void placeholder_no_bounds_has_intrinsic() {
+    public void GIVEN_a_placeholder_with_intrinsic_size_only_WHEN_creating_a_drawable_THEN_the_intrinsic_size_supplies_its_bounds() {
         // placeholder has no bounds, but instead has intrinsic bounds
 
         final Drawable placeholder = new AbstractDrawable() {
@@ -163,7 +163,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void placeholder_has_bounds() {
+    public void GIVEN_a_placeholder_with_explicit_bounds_WHEN_creating_a_drawable_THEN_the_provided_bounds_are_retained() {
 
         final Rect rect = new Rect(0, 0, 12, 99);
         final Drawable placeholder = mock(Drawable.class);
@@ -191,7 +191,7 @@ public class AsyncDrawableTest {
     }
 
     @Test
-    public void no_placeholder_empty_bounds() {
+    public void GIVEN_no_placeholder_WHEN_creating_a_drawable_THEN_the_initial_bounds_are_empty() {
         // when AsyncDrawable has no placeholder, then its bounds must be empty at the start
 
         final AsyncDrawable drawable = new AsyncDrawable(

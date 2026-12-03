@@ -21,7 +21,7 @@ public class ImageDestinationProcessorAssetsTest {
     }
 
     @Test
-    public void access_root() {
+    public void GIVEN_a_root_asset_path_WHEN_processing_the_destination_THEN_the_asset_scheme_and_root_path_are_returned() {
         final String path = "/whoam.i";
         assertEquals(
                 BASE.substring(0, BASE.length() - 1) + path,
@@ -30,7 +30,7 @@ public class ImageDestinationProcessorAssetsTest {
     }
 
     @Test
-    public void access_folder_without_modifier() {
+    public void GIVEN_an_asset_path_without_a_directory_modifier_WHEN_processing_the_destination_THEN_the_path_is_resolved_under_assets() {
         final String path = "first/second/thi.rd";
         assertEquals(
                 BASE + path,
@@ -39,7 +39,7 @@ public class ImageDestinationProcessorAssetsTest {
     }
 
     @Test
-    public void change_directory_inside_path() {
+    public void GIVEN_an_asset_path_with_dot_segments_WHEN_processing_the_destination_THEN_the_path_is_normalized() {
         final String path = "first/../second/./thi.rd";
         assertEquals(
                 BASE + "second/thi.rd",

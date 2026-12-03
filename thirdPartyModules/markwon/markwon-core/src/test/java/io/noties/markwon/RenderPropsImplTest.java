@@ -27,7 +27,7 @@ public class RenderPropsImplTest {
     }
 
     @Test
-    public void get() {
+    public void GIVEN_an_unset_property_and_then_a_stored_value_WHEN_reading_the_property_THEN_the_result_reflects_storage() {
 
         // initial
         assertNull(props.get(prop));
@@ -39,7 +39,7 @@ public class RenderPropsImplTest {
     }
 
     @Test
-    public void get_with_default() {
+    public void GIVEN_a_default_and_an_optional_stored_value_WHEN_reading_with_a_default_THEN_the_stored_value_takes_precedence() {
 
         // validate that it's null
         assertNull(props.get(prop));
@@ -53,7 +53,7 @@ public class RenderPropsImplTest {
     }
 
     @Test
-    public void set() {
+    public void GIVEN_a_property_key_WHEN_setting_and_replacing_its_value_THEN_reads_return_the_latest_value_or_null() {
 
         assertNull(props.get(prop));
 
@@ -73,7 +73,7 @@ public class RenderPropsImplTest {
     }
 
     @Test
-    public void clear() {
+    public void GIVEN_a_stored_property_WHEN_clearing_it_THEN_the_value_is_removed() {
 
         props.set(prop, "clear-value");
 
@@ -85,7 +85,7 @@ public class RenderPropsImplTest {
     }
 
     @Test
-    public void clear_all() {
+    public void GIVEN_several_stored_properties_WHEN_clearing_all_properties_THEN_every_value_is_removed() {
 
         final List<Prop<String>> list = Arrays.asList(
                 Prop.<String>of("#1"),

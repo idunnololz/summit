@@ -22,7 +22,7 @@ public class FirstTest extends BaseSuiteTest {
    */
 
   @Test
-  public void test() {
+  public void GIVEN_a_link_and_nested_emphasis_WHEN_rendering_Markdown_THEN_the_link_bold_and_italic_spans_are_retained() {
 
     final Document document = document(
       text("Here is some "),

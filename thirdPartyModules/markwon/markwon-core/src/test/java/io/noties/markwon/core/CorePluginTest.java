@@ -58,7 +58,7 @@ import static org.mockito.Mockito.when;
 public class CorePluginTest {
 
     @Test
-    public void visitors_registered() {
+    public void GIVEN_the_core_plugin_WHEN_configuring_the_visitor_THEN_the_expected_node_visitors_are_registered() {
 
         // only these must be registered (everything else is an error)
         // Paragraph has registered visitor but no Span by default
@@ -125,7 +125,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void spans_registered() {
+    public void GIVEN_the_core_plugin_WHEN_configuring_span_factories_THEN_the_expected_factories_are_registered() {
 
         // paragraph has visitor registered, but no span associated by default
 
@@ -207,7 +207,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void softbreak() {
+    public void GIVEN_a_soft_line_break_WHEN_visiting_the_break_THEN_a_space_is_appended() {
 
         final CorePlugin plugin = CorePlugin.create();
 
@@ -236,7 +236,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void implicit_movement_method_after_set_text_added() {
+    public void GIVEN_a_text_view_without_a_movement_method_WHEN_running_the_after_set_text_hook_THEN_a_movement_method_is_installed() {
         // validate that CorePlugin will implicitly add LinkMovementMethod if one is missing
         final TextView textView = mock(TextView.class);
         when(textView.getMovementMethod()).thenReturn(null);
@@ -254,7 +254,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void implicit_movement_method_after_set_text_no_op() {
+    public void GIVEN_a_text_view_with_a_movement_method_WHEN_running_the_after_set_text_hook_THEN_the_existing_method_is_retained() {
         // validate that CorePlugin won't change movement method if one is present on a TextView
 
         final TextView textView = mock(TextView.class);
@@ -268,7 +268,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void explicit_movement_method() {
+    public void GIVEN_a_plugin_configured_to_leave_movement_handling_explicit_WHEN_setting_text_THEN_no_movement_method_is_installed() {
         final TextView textView = mock(TextView.class);
         final CorePlugin plugin = CorePlugin.create()
                 .hasExplicitMovementMethod(true);
@@ -277,7 +277,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void code_block_info_prop() {
+    public void GIVEN_fenced_and_indented_code_blocks_WHEN_visiting_the_blocks_THEN_only_fenced_code_supplies_an_info_string() {
         final CorePlugin plugin = CorePlugin.create();
         final MarkwonVisitor.Builder builder = mock(MarkwonVisitor.Builder.class);
         plugin.configureVisitor(builder);

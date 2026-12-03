@@ -16,7 +16,7 @@ import static io.noties.markwon.test.TestSpan.text;
 public class BoldItalicTest extends BaseSuiteTest {
 
   @Test
-  public void test() {
+  public void GIVEN_bold_and_italic_delimiter_combinations_WHEN_rendering_Markdown_THEN_both_styles_cover_the_same_text() {
 
     final TestSpan.Document document = document(
       span(BOLD,
