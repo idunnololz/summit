@@ -1,6 +1,6 @@
 package io.noties.markwon.ext.strikethrough;
 
-import androidx.annotation.NonNull;
+import android.text.Spanned;
 import android.text.style.StrikethroughSpan;
 
 import org.commonmark.Extension;
@@ -14,10 +14,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import ix.Ix;
-import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.MarkwonSpansFactory;
@@ -25,8 +24,6 @@ import io.noties.markwon.MarkwonVisitor;
 import io.noties.markwon.RenderProps;
 import io.noties.markwon.SpanFactory;
 import io.noties.markwon.core.CorePlugin;
-import io.noties.markwon.test.TestSpan;
-import io.noties.markwon.test.TestSpanMatcher;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -35,12 +32,9 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static io.noties.markwon.test.TestSpan.document;
-import static io.noties.markwon.test.TestSpan.span;
-import static io.noties.markwon.test.TestSpan.text;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE)
+@Config(manifest = Config.NONE, sdk = 34)
 public class StrikethroughPluginTest {
 
     @Test
@@ -57,7 +51,8 @@ public class StrikethroughPluginTest {
         //noinspection unchecked
         verify(parserBuilder, times(1)).extensions(captor.capture());
 
-        final List<Extension> list = Ix.from(captor.getValue()).toList();
+        final List<Extension> list = new ArrayList<>();
+        captor.getValue().forEach(list::add);
         assertEquals(1, list.size());
 
         assertTrue(list.get(0) instanceof StrikethroughExtension);
@@ -101,29 +96,22 @@ public class StrikethroughPluginTest {
 
         final String input = "Hello ~~strike~~ and ~~through~~";
 
-        final Markwon markwon = Markwon.builder(RuntimeEnvironment.application)
+        final Markwon markwon = Markwon.builder(RuntimeEnvironment.getApplication())
                 .usePlugin(CorePlugin.create())
                 .usePlugin(StrikethroughPlugin.create())
-                .usePlugin(new AbstractMarkwonPlugin() {
-                    @Override
-                    public void configureSpansFactory(@NonNull MarkwonSpansFactory.Builder builder) {
-                        builder.setFactory(Strikethrough.class, new SpanFactory() {
-                            @Override
-                            public Object getSpans(@NonNull MarkwonConfiguration configuration, @NonNull RenderProps props) {
-                                return span("strikethrough");
-                            }
-                        });
-                    }
-                })
                 .build();
 
-        final TestSpan.Document document = document(
-                text("Hello "),
-                span("strikethrough", text("strike")),
-                text(" and "),
-                span("strikethrough", text("through"))
-        );
+        final Spanned rendered = markwon.toMarkdown(input);
+        assertEquals("Hello strike and through", rendered.toString());
+        assertEquals(2, rendered.getSpans(0, rendered.length(), StrikethroughSpan.class).length);
+        assertStrikethrough(rendered, 6, 12);
+        assertStrikethrough(rendered, 17, 24);
+    }
 
-        TestSpanMatcher.matches(markwon.toMarkdown(input), document);
+    private static void assertStrikethrough(Spanned rendered, int start, int end) {
+        final StrikethroughSpan[] spans = rendered.getSpans(start, end, StrikethroughSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals(start, rendered.getSpanStart(spans[0]));
+        assertEquals(end, rendered.getSpanEnd(spans[0]));
     }
 }

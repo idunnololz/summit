@@ -24,4 +24,7 @@ dependencies {
   implementation(libs.commonmark)
   implementation(libs.commonmark.strikethrough)
   implementation(libs.core)
+  testImplementation(libs.junit4)
+  testImplementation(libs.robolectric)
+  testImplementation(libs.mockito.core)
 }

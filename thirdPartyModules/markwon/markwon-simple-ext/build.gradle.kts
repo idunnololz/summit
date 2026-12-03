@@ -22,4 +22,7 @@ dependencies {
   implementation(project(":thirdPartyModules:markwon:markwon-core"))
   implementation(libs.commonmark)
   implementation(libs.core)
+  testImplementation(libs.junit4)
+  testImplementation(libs.robolectric)
+  testImplementation(project(":thirdPartyModules:markwon:markwon-ext-strikethrough"))
 }

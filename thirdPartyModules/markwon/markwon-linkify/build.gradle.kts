@@ -23,4 +23,6 @@ dependencies {
   implementation("org.nibor.autolink:autolink:0.12.0")
   implementation(libs.commonmark)
   implementation(libs.core)
+  testImplementation(libs.junit4)
+  testImplementation(libs.robolectric)
 }

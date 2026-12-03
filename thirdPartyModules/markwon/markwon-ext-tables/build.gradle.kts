@@ -22,4 +22,6 @@ dependencies {
   implementation(project(":thirdPartyModules:markwon:markwon-core"))
   implementation(libs.annotation)
   implementation(libs.commonmark.table)
+  testImplementation(libs.junit4)
+  testImplementation(libs.robolectric)
 }

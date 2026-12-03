@@ -23,4 +23,9 @@ dependencies {
   implementation(libs.appcompat)
   implementation(libs.commonmark)
   implementation(libs.core)
+  testImplementation(libs.junit4)
+  testImplementation(libs.robolectric)
+  testImplementation(libs.mockito.core)
+  testImplementation(libs.ixjava)
+  testImplementation(libs.commons.io)
 }

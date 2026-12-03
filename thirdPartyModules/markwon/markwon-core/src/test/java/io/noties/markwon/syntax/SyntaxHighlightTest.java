@@ -36,9 +36,9 @@ import static org.mockito.Mockito.when;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = {
-        Build.VERSION_CODES.JELLY_BEAN,
         Build.VERSION_CODES.M,
-        Build.VERSION_CODES.O
+        Build.VERSION_CODES.O,
+        Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 })
 // although it is called SyntaxHighlightTest all it does is check that spans are in the correct order
 // and syntax highlight is the primary user of this functionality

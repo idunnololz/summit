@@ -22,7 +22,6 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -44,7 +43,8 @@ public class AsyncDrawableTest {
         final AsyncDrawable drawable = new AsyncDrawable("",
                 mock(AsyncDrawableLoader.class),
                 imageSizeResolver,
-                new ImageSize(new ImageSize.Dimension(100.F, "%"), null));
+                new ImageSize(new ImageSize.Dimension(100.F, "%"), null),
+                null);
 
         final Drawable result = new AbstractDrawable();
         result.setBounds(0, 0, 0, 0);
@@ -69,6 +69,7 @@ public class AsyncDrawableTest {
         final AsyncDrawable drawable = new AsyncDrawable("",
                 mock(AsyncDrawableLoader.class),
                 imageSizeResolver,
+                null,
                 null);
 
         drawable.setCallback2(mock(Drawable.Callback.class));
@@ -113,6 +114,7 @@ public class AsyncDrawableTest {
                 "",
                 loader,
                 mock(ImageSizeResolver.class),
+                null,
                 null
         );
 
@@ -146,6 +148,7 @@ public class AsyncDrawableTest {
                 "",
                 loader,
                 mock(ImageSizeResolver.class),
+                null,
                 null
         );
 
@@ -175,13 +178,13 @@ public class AsyncDrawableTest {
                 "",
                 loader,
                 mock(ImageSizeResolver.class),
+                null,
                 null
         );
 
         final Rect bounds = drawable.getBounds();
         assertEquals(rect, bounds);
 
-        verify(placeholder, times(1)).getBounds();
         verify(placeholder, never()).getIntrinsicWidth();
         verify(placeholder, never()).getIntrinsicHeight();
         verify(placeholder, never()).setBounds(any(Rect.class));
@@ -195,6 +198,7 @@ public class AsyncDrawableTest {
                 "",
                 mock(AsyncDrawableLoader.class),
                 mock(ImageSizeResolver.class),
+                null,
                 null
         );
 

@@ -44,16 +44,13 @@ class SimpleExtDelimiterProcessor implements DelimiterProcessor {
     }
 
     @Override
-    public int getDelimiterUse(DelimiterRun opener, DelimiterRun closer) {
-        if (opener.length() >= length && closer.length() >= length) {
-            return length;
+    public int process(DelimiterRun openingRun, DelimiterRun closingRun) {
+        if (openingRun.length() < length || closingRun.length() < length) {
+            return 0;
         }
-        return 0;
-    }
 
-    @Override
-    public void process(Text opener, Text closer, int delimiterUse) {
-
+        final Text opener = openingRun.getOpener();
+        final Text closer = closingRun.getCloser();
         final Node node = new SimpleExtNode(spanFactory);
 
         Node tmp = opener.getNext();
@@ -66,5 +63,6 @@ class SimpleExtDelimiterProcessor implements DelimiterProcessor {
         }
 
         opener.insertAfter(node);
+        return length;
     }
 }

@@ -6,16 +6,14 @@ import android.graphics.drawable.Drawable;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Mockito;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import static io.noties.markwon.image.ImageSizeResolverDef.UNIT_EM;
 import static io.noties.markwon.image.ImageSizeResolverDef.UNIT_PERCENT;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(RobolectricTestRunner.class)
@@ -30,39 +28,19 @@ public class ImageSizeResolverDefTest {
     }
 
     @Test
-    public void correct_redirect() {
-        // @since 4.0.0 the main method is changed to accept AsyncDrawable
-
-        final ImageSizeResolverDef def = mock(ImageSizeResolverDef.class, Mockito.CALLS_REAL_METHODS);
-        final AsyncDrawable drawable = mock(AsyncDrawable.class);
-
-        final ImageSize imageSize = mock(ImageSize.class);
+    public void uses_dimensions_and_image_size_from_drawable() {
+        final ImageSize imageSize = new ImageSize(
+                new ImageSize.Dimension(50.F, UNIT_PERCENT),
+                new ImageSize.Dimension(2.F, UNIT_EM));
         final Drawable result = mock(Drawable.class);
-        final Rect rect = mock(Rect.class);
-        when(result.getBounds()).thenReturn(rect);
+        when(result.getBounds()).thenReturn(new Rect(0, 0, 10, 20));
+        final AsyncDrawableLoader loader = mock(AsyncDrawableLoader.class);
+        when(loader.placeholder(any(AsyncDrawable.class))).thenReturn(result);
 
-        when(drawable.imageSize).thenReturn(imageSize);
-        when(drawable.getResult()).thenReturn(result);
-        when(drawable.getLastKnownCanvasWidth()).thenReturn(111);
-        when(drawable.getLastKnowTextSize()).thenReturn(24.0F);
+        final AsyncDrawable drawable = new AsyncDrawable("", loader, def, imageSize, null);
+        drawable.initWithKnownDimensions(100, 24.F);
 
-        def.resolveImageSize(drawable);
-
-        final ArgumentCaptor<ImageSize> imageSizeArgumentCaptor = ArgumentCaptor.forClass(ImageSize.class);
-        final ArgumentCaptor<Rect> rectArgumentCaptor = ArgumentCaptor.forClass(Rect.class);
-        final ArgumentCaptor<Integer> integerArgumentCaptor = ArgumentCaptor.forClass(Integer.class);
-        final ArgumentCaptor<Float> floatArgumentCaptor = ArgumentCaptor.forClass(Float.class);
-
-        verify(def).resolveImageSize(
-                imageSizeArgumentCaptor.capture(),
-                rectArgumentCaptor.capture(),
-                integerArgumentCaptor.capture(),
-                floatArgumentCaptor.capture());
-
-        assertEquals(imageSize, imageSizeArgumentCaptor.getValue());
-        assertEquals(rect, rectArgumentCaptor.getValue());
-        assertEquals((Integer) 111, integerArgumentCaptor.getValue());
-        assertEquals((Float) 24.0F, floatArgumentCaptor.getValue());
+        assertEquals(new Rect(0, 0, 50, 48), def.resolveImageSize(drawable));
     }
 
     @Test
