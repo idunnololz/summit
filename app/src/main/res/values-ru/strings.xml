@@ -111,4 +111,8 @@
     <string name="insert_link">Ссылка</string>
     <string name="sarcasm">Сарказм</string>
     <string name="settings">Настройка</string>
+    <string name="moderated_communities">Модерируемые сообщества</string>
+    <string name="save">Сохранить</string>
+    <string name="save_success_format">Файл сохранен в %1$s</string>
+    <string name="image_saved_format">Изображение сохранено в %1$s.</string>
 </resources>
