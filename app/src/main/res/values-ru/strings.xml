@@ -1,3 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="error_network">Ошибка сети. Проверьте соединение с интернетом и повторите попытку.</string>
+    <string name="error_network_timeout">Ошибка сети. Запрос занял слишком много времени. Повторители попытку.</string>
+    <string name="error_unknown">Неизвестная ошибка. Повторите попытку.</string>
+    <string name="all"></string>
+    <string name="communities">Сообщества</string>
+    <string name="locked_post_message">Пост закрыт модераторами %1$s. Новые комментарии не публикуются.</string>
+    <string name="settings_saved">Настройки сохранены</string>
+    <string name="image_saved">Изображение сохранено.</string>
+    <string name="error_server_maintenance">Сервер на обслуживании. Повторите попытку позднее.</string>
+    <string name="error_external_activity_not_found">Не найдено приложение для файлов типа %1$s.</string>
+    <string name="view">Просмотр</string>
+    <string name="nsfw">NSFW</string>
+    <string name="feeds">Лента</string>
+    <string name="share">Поделиться</string>
+    <string name="copy_link_address">Скопировать адрес ссылки</string>
+    <string name="share_link">Поделиться ссылкой</string>
+    <string name="history">История</string>
 </resources>
