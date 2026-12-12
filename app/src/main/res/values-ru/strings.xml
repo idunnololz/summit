@@ -3,7 +3,6 @@
     <string name="error_network">Ошибка сети. Проверьте соединение с интернетом и повторите попытку.</string>
     <string name="error_network_timeout">Ошибка сети. Запрос занял слишком много времени. Повторители попытку.</string>
     <string name="error_unknown">Неизвестная ошибка. Повторите попытку.</string>
-    <string name="all"></string>
     <string name="communities">Сообщества</string>
     <string name="locked_post_message">Пост закрыт модераторами %1$s. Новые комментарии не публикуются.</string>
     <string name="settings_saved">Настройки сохранены</string>
