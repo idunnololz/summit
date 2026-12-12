@@ -115,4 +115,5 @@
     <string name="save">Сохранить</string>
     <string name="save_success_format">Файл сохранен в %1$s</string>
     <string name="image_saved_format">Изображение сохранено в %1$s.</string>
+    <string name="page_format">Страница %1$s</string>
 </resources>
