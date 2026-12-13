@@ -361,4 +361,24 @@
     <string name="delete">Удалить</string>
     <string name="manage_settings">Управление настройками</string>
     <string name="manage_settings_desc">Просмотр переназначеных настроек и их сброс.</string>
+    <string name="per_account_settings_desc">Изменение настроек для отдельных аккаунтов переопределит заданые вне этих страниц настройки. Переназначение будет иметь силу только когда связаный с ним аккаунт является действуйщим. Вы можете сбросить любые переназначенные настройки на странице \"Управление настройками\".</string>
+    <string name="generate_your_own_lemming">Сгенерировать аватар-лемминга</string>
+    <string name="navigation_rail_mode">Навигационный рельс</string>
+    <string name="navigation_rail_mode_desc">Определяет использование навигационного рельса вместо нижнего меню навигации.</string>
+    <string name="auto">Авто</string>
+    <string name="on">Вкл</string>
+    <string name="off">Откл</string>
+    <string name="navigation_rail_gravity">Размещение меню навигационного рельса</string>
+    <string name="gravity_top">Вверху</string>
+    <string name="gravity_center">По центру</string>
+    <string name="gravity_bottom">Внизу</string>
+    <string name="download_location">Путь для загрузки</string>
+    <string name="view_type_format">Стиль оформления: %1$s</string>
+    <string name="per_community_overrides">Переназначения по сообществам</string>
+    <string name="swap_colors">Поменять цвета местами</string>
+    <string name="per_account_settings">Настройки по аккаунтам</string>
+    <string name="comment_header_layout">Оформление шапки комментария</string>
+    <string name="single_line">Одна строка</string>
+    <string name="multiline">Многострочное</string>
+    <string name="comment_header">Шапка комментария</string>
 </resources>
