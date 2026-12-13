@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.core.net.toUri
+import androidx.documentfile.provider.DocumentFile
 import com.idunnololz.summit.R
 import com.idunnololz.summit.network.BrowserLikeAuthed
 import com.idunnololz.summit.preferences.Preferences
@@ -21,6 +22,8 @@ import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okio.BufferedSink
@@ -38,6 +41,8 @@ class FileDownloadHelper @Inject constructor(
   companion object {
     private const val TAG = "FileDownloadHelper"
   }
+
+  private val mutex = Mutex()
 
 //  private fun getDownloadDirectory(
 //    context: Context,
@@ -92,14 +97,22 @@ class FileDownloadHelper @Inject constructor(
 
     val uriOrFilePath: String
     val outputStream: OutputStream? = if (downloadDirectory != null) {
-      val oldParentUri =
-        getDownloadSubFolderPath(context, downloadDirectory, downloadContext).toUri()
-      val id = DocumentsContract.getTreeDocumentId(oldParentUri)
-      val parentFolderUri =
-        DocumentsContract.buildChildDocumentsUriUsingTree(oldParentUri, id)
-      val tokens = destFileName.split('.', limit = 2)
-
       val outputUri = try {
+        val oldParentUri = downloadDirectory.toUri()
+        val id = DocumentsContract.getTreeDocumentId(oldParentUri)
+        val tokens = destFileName.split('.', limit = 2)
+        val parentFolderUri = if (preferences.useCommunityDownloadFolder) {
+          val communityName = downloadContext?.communityRef?.getLocalizedFullName(context)
+          val parentFolder = DocumentFile.fromTreeUri(context, oldParentUri)
+          if (communityName != null) {
+            parentFolder?.createDirectoryIfNeeded(communityName)
+          } else {
+            parentFolder
+          }?.uri
+        } else {
+          null
+        } ?: DocumentsContract.buildChildDocumentsUriUsingTree(oldParentUri, id)
+
         DocumentsContract.createDocument(
           /* content = */
           c.contentResolver,
@@ -231,6 +244,19 @@ class FileDownloadHelper @Inject constructor(
       }
 
       return Result.success(DownloadResult(uri, uriOrFilePath, mimeType))
+    }
+  }
+
+  private suspend fun DocumentFile.createDirectoryIfNeeded(folderName: String): DocumentFile? {
+    mutex.withLock {
+      val documentFile = findFile(folderName)
+      if (documentFile?.isDirectory == true) {
+        return documentFile
+      }
+      if (documentFile?.isDirectory == false) {
+        documentFile.delete()
+      }
+      return createDirectory(folderName)
     }
   }
 
