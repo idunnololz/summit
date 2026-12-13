@@ -17,4 +17,11 @@ fun String.count(element: String): Int {
   return count
 }
 
-fun String.toBidiSafe(): String = BidiFormatter.getInstance().unicodeWrap(this)
+fun String.toBidiSafe(): String {
+  // Remove Unicode Bidi_Control characters before adding the formatter's own marks.
+  // These mess with BidiFormatter.
+  val text = filterNot {
+    it == '\u061C' || it in '\u200E'..'\u200F' || it in '\u202A'..'\u202E' || it in '\u2066'..'\u2069'
+  }
+  return BidiFormatter.getInstance().unicodeWrap(text)
+}
