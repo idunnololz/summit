@@ -861,12 +861,12 @@ class PostFragment :
 
       viewLifecycleOwner.lifecycleScope.launch {
         userTagsManager.onChangedFlow.collect {
-          adapter?.notifyDataSetChanged()
+          adapter?.refreshAll()
         }
       }
       viewLifecycleOwner.lifecycleScope.launch {
         personTracker.onChangedFlow.collect {
-          adapter?.notifyDataSetChanged()
+          adapter?.refreshAll()
         }
       }
       viewLifecycleOwner.lifecycleScope.launch {

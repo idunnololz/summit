@@ -1063,6 +1063,16 @@ class PostAdapter(
 
   fun getPostItemIndex() = items.indexOfFirst { it is HeaderItem }
 
+  fun refreshAll() {
+    for ((index, item) in items.withIndex()) {
+      if (item is HeaderItem) {
+        notifyItemChanged(index, Unit)
+      } else {
+        notifyItemChanged(index)
+      }
+    }
+  }
+
   /**
    * @param refreshHeader Pass false to not always refresh header. Useful for web view headers
    * as refreshing them might cause a relayout causing janky animations

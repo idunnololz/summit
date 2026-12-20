@@ -38,7 +38,6 @@ class PersonTracker @Inject constructor(
 
   val onChangedFlow = MutableSharedFlow<Unit>()
 
-  @OptIn(ExperimentalSerializationApi::class)
   override fun init() {
     coroutineScope.launch {
       if (globalStateStorage.migratedTrackingDataToPersonData) {
