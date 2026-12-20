@@ -255,15 +255,16 @@ class CommunityInfoFragment : BaseFragment<FragmentCommunityInfoBinding>() {
         }
         is StatefulData.NotStarted -> {}
         is StatefulData.Success -> {
+          val data = it.data
           binding.swipeRefreshLayout.isRefreshing = false
           binding.loadingView.hideAll()
-          val pageData = it.data.response.fold(
-            { it.toPageData() },
-            { it.toPageData() },
+          val pageData = data.response.fold(
+            { it.toPageData(contentContainsHtml = data.contentContainsHtml) },
+            { it.toPageData(contentContainsHtml = data.contentContainsHtml) },
           )
 
           adapter.setData(pageData) {
-            if (it.data.force) {
+            if (data.force) {
               binding.recyclerView.scrollToPosition(0)
             }
           }
@@ -763,6 +764,7 @@ class CommunityInfoFragment : BaseFragment<FragmentCommunityInfoBinding>() {
       ) : Item
       data class DescriptionItem(
         val content: String,
+        val doesContentContainHtml: Boolean,
       ) : Item
       data class ModItem(
         val mod: Person,
@@ -821,6 +823,7 @@ class CommunityInfoFragment : BaseFragment<FragmentCommunityInfoBinding>() {
         b.button1.visibility = View.VISIBLE
         b.button2.visibility = View.GONE
 
+        b.button1.text = context.getString(R.string.community_info)
         b.button1.setCompoundDrawablesRelativeWithIntrinsicBounds(
           R.drawable.outline_info_18,
           0,
@@ -937,6 +940,7 @@ class CommunityInfoFragment : BaseFragment<FragmentCommunityInfoBinding>() {
             item.content
           },
           instance = instance,
+          supportHtml = item.doesContentContainHtml,
           onImageClick = { url, peek ->
             onImageClick("", null, url, peek)
           },
@@ -1049,7 +1053,12 @@ class CommunityInfoFragment : BaseFragment<FragmentCommunityInfoBinding>() {
             Item.WarningItem(context.getString(R.string.warn_community_deleted)),
           )
         }
-        newItems.add(Item.DescriptionItem(data.content ?: ""))
+        newItems.add(
+          Item.DescriptionItem(
+            content = data.content ?: "",
+            doesContentContainHtml = data.doesContentContainHtml
+          )
+        )
 
         if (data.admins.isNotEmpty()) {
           newItems.add(Item.TitleItem(context.getString(R.string.admins)))

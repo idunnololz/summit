@@ -10,6 +10,7 @@ import com.idunnololz.summit.account.AccountManager
 import com.idunnololz.summit.account.info.AccountInfoManager
 import com.idunnololz.summit.account.info.toFullAccount
 import com.idunnololz.summit.api.AccountAwareLemmyClient
+import com.idunnololz.summit.api.ApiFeature
 import com.idunnololz.summit.api.LemmyApiClient
 import com.idunnololz.summit.api.NotAuthenticatedException
 import com.idunnololz.summit.api.dto.lemmy.CommunityId
@@ -137,6 +138,7 @@ class CommunityInfoViewModel @Inject constructor(
               siteOrCommunity.postValue(
                 SiteOrCommunityResult(
                   response = Either.Left(it),
+                  contentContainsHtml = apiClient.supportsFeature(ApiFeature.HtmlCommunityDescriptions).getOrNull() == true,
                   force = force,
                 ),
               )
@@ -151,6 +153,7 @@ class CommunityInfoViewModel @Inject constructor(
               siteOrCommunity.postValue(
                 SiteOrCommunityResult(
                   response = Either.Right(it),
+                  contentContainsHtml = apiClient.supportsFeature(ApiFeature.HtmlCommunityDescriptions).getOrNull() == true,
                   force = force,
                 ),
               )
@@ -372,6 +375,7 @@ class CommunityInfoViewModel @Inject constructor(
 
   data class SiteOrCommunityResult(
     val response: Either<GetSiteResponse, GetCommunityResponse>,
+    val contentContainsHtml: Boolean,
     val force: Boolean,
   )
 

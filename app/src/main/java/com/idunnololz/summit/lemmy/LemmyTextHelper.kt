@@ -28,8 +28,8 @@ import com.idunnololz.summit.util.coil.CoilImagesPlugin
 import com.idunnololz.summit.util.coil.CoilImagesPlugin.CoilStore
 import com.idunnololz.summit.util.ext.getColorCompat
 import com.idunnololz.summit.util.ext.getColorFromAttribute
-import com.idunnololz.summit.util.markwon.LemmyMentionsPlugin
 import com.idunnololz.summit.util.markwon.InlineHtmlFixerPlugin
+import com.idunnololz.summit.util.markwon.LemmyMentionsPlugin
 import com.idunnololz.summit.util.markwon.MatchedTextSpan
 import com.idunnololz.summit.util.markwon.SpoilerPlugin
 import com.idunnololz.summit.util.markwon.SubScriptSpan
@@ -40,6 +40,7 @@ import io.noties.markwon.Markwon
 import io.noties.markwon.core.MarkwonTheme
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import io.noties.markwon.ext.tables.TablePlugin
+import io.noties.markwon.html.HtmlPlugin
 import io.noties.markwon.image.AsyncDrawable
 import io.noties.markwon.linkify.LinkifyPlugin
 import io.noties.markwon.simple.ext.SimpleExtPlugin
@@ -58,6 +59,7 @@ class LemmyTextHelper @Inject constructor(
   }
 
   private var markwon: Markwon? = null
+  private var markwonWithHtml: Markwon? = null
   private var noMediaMarkwon: Markwon? = null
 
   private val autoLinkPhoneNumbers: Boolean
@@ -79,13 +81,21 @@ class LemmyTextHelper @Inject constructor(
     spannedText: Spanned? = null,
     highlight: HighlightTextData? = null,
     showMediaAsLinks: Boolean = false,
+    supportHtml: Boolean = false,
     onImageClick: (url: String, peek: Boolean) -> Unit,
     onVideoClick: (url: String) -> Unit,
     onPageClick: (url: String, PageRef) -> Unit,
     onLinkClick: (url: String, text: String, linkContext: LinkContext) -> Unit,
     onLinkLongClick: (url: String, text: String) -> Unit,
   ): Spanned? {
-    val spannable = bindLemmyText(textView, text, spannedText, highlight, showMediaAsLinks)
+    val spannable = bindLemmyText(
+      textView = textView,
+      text = text,
+      spannableText = spannedText,
+      highlight = highlight,
+      showMediaAsLinks = showMediaAsLinks,
+      supportHtml = supportHtml
+    )
 
     textView.movementMethod = CustomLinkMovementMethod().apply {
       onLinkClickListener = object : CustomLinkMovementMethod.OnLinkClickListener {
@@ -147,11 +157,15 @@ class LemmyTextHelper @Inject constructor(
     spannableText: Spanned? = null,
     highlight: HighlightTextData?,
     showMediaAsLinks: Boolean,
+    supportHtml: Boolean,
   ): Spanned? {
+    val context = textView.context
     val markwon = if (showMediaAsLinks) {
-      getNoMediaMarkwon(textView.context)
+      getNoMediaMarkwon(context)
+    } else if (supportHtml) {
+      getMarkwonWithHtml(context)
     } else {
-      getMarkwon(textView.context)
+      getMarkwon(context)
     }
 
     return try {
@@ -177,13 +191,13 @@ class LemmyTextHelper @Inject constructor(
       }
 
       if (highlight != null) {
-        val highlightColor = textView.context.getColorFromAttribute(
+        val highlightColor = context.getColorFromAttribute(
           com.google.android.material.R.attr.colorSurfaceInverse,
         )
-        val highlightTextColor = textView.context.getColorFromAttribute(
+        val highlightTextColor = context.getColorFromAttribute(
           com.google.android.material.R.attr.colorOnSurfaceInverse,
         )
-        val currentQueryColor = textView.context.getColorFromAttribute(
+        val currentQueryColor = context.getColorFromAttribute(
           androidx.appcompat.R.attr.colorPrimary,
         )
         val queryHighlight = highlight.query
@@ -349,21 +363,43 @@ class LemmyTextHelper @Inject constructor(
   }
 
   fun resetMarkwon(context: Context) {
-    markwon = createMarkwon(context, inlineMedia = true)
+    markwon = createMarkwon(context = context, inlineMedia = true, supportHtml = false)
+    markwonWithHtml = null
     noMediaMarkwon = null
   }
 
   private fun getMarkwon(context: Context) =
-    markwon ?: createMarkwon(context.applicationContext, inlineMedia = true).also {
+    markwon ?: createMarkwon(
+      context = context.applicationContext,
+      inlineMedia = true,
+      supportHtml = false
+    ).also {
+      markwon = it
+    }
+
+  private fun getMarkwonWithHtml(context: Context) =
+    markwonWithHtml ?: createMarkwon(
+      context = context.applicationContext,
+      inlineMedia = true,
+      supportHtml = true,
+    ).also {
       markwon = it
     }
 
   private fun getNoMediaMarkwon(context: Context) =
-    noMediaMarkwon ?: createMarkwon(context.applicationContext, inlineMedia = false).also {
+    noMediaMarkwon ?: createMarkwon(
+      context = context.applicationContext,
+      inlineMedia = false,
+      supportHtml = false
+    ).also {
       noMediaMarkwon = it
     }
 
-  private fun createMarkwon(context: Context, inlineMedia: Boolean): Markwon =
+  private fun createMarkwon(
+    context: Context,
+    inlineMedia: Boolean,
+    supportHtml: Boolean,
+  ): Markwon =
     Markwon.builder(context)
       .apply {
         if (inlineMedia) {
@@ -388,6 +424,9 @@ class LemmyTextHelper @Inject constructor(
           )
         } else {
           usePlugin(ImagesAsLinksPlugin())
+        }
+        if (supportHtml) {
+          usePlugin(HtmlPlugin.create())
         }
       }
       .usePlugin(

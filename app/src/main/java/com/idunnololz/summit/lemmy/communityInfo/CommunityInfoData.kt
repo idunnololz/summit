@@ -23,6 +23,7 @@ data class CommunityInfoData(
   val isHidden: Boolean,
   val isRemoved: Boolean,
   val isDeleted: Boolean,
+  val doesContentContainHtml: Boolean,
 
   val postCount: Int?,
   val commentCount: Int?,
@@ -36,7 +37,7 @@ data class CommunityInfoData(
   val admins: List<PersonView>,
 )
 
-fun GetCommunityResponse.toPageData(): CommunityInfoData {
+fun GetCommunityResponse.toPageData(contentContainsHtml: Boolean): CommunityInfoData {
   val communityView = this.community_view
   val name = communityView.community.name
   val instance = communityView.community.instance
@@ -58,6 +59,7 @@ fun GetCommunityResponse.toPageData(): CommunityInfoData {
     isHidden = communityView.community.hidden,
     isRemoved = communityView.community.removed,
     isDeleted = communityView.community.deleted,
+    doesContentContainHtml = contentContainsHtml,
 
     postCount = communityView.counts.posts,
     commentCount = communityView.counts.comments,
@@ -72,7 +74,7 @@ fun GetCommunityResponse.toPageData(): CommunityInfoData {
   )
 }
 
-fun GetSiteResponse.toPageData(): CommunityInfoData {
+fun GetSiteResponse.toPageData(contentContainsHtml: Boolean): CommunityInfoData {
   val siteView = this.site_view
   return CommunityInfoData(
     backingObject = Either.Right(siteView),
@@ -87,6 +89,7 @@ fun GetSiteResponse.toPageData(): CommunityInfoData {
     isHidden = false,
     isRemoved = false,
     isDeleted = false,
+    doesContentContainHtml = contentContainsHtml,
 
     postCount = siteView.counts.posts,
     commentCount = siteView.counts.comments,

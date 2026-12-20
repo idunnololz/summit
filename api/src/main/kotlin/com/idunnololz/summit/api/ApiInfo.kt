@@ -18,6 +18,7 @@ data class ApiInfo(
         ApiFeature.GetCommunitiesAll -> true
         ApiFeature.GetPostsByCursor -> true
         ApiFeature.ListByCursorRequired -> false
+        ApiFeature.HtmlCommunityDescriptions -> false
       }
     ApiType.LemmyV4 ->
       when (apiFeature) {
@@ -30,6 +31,7 @@ data class ApiInfo(
         ApiFeature.GetCommunitiesAll -> true
         ApiFeature.GetPostsByCursor -> true
         ApiFeature.ListByCursorRequired -> true
+        ApiFeature.HtmlCommunityDescriptions -> false
       }
     ApiType.PieFedAlpha ->
       when (apiFeature) {
@@ -42,6 +44,7 @@ data class ApiInfo(
         ApiFeature.GetCommunitiesAll -> false
         ApiFeature.GetPostsByCursor -> false
         ApiFeature.ListByCursorRequired -> false
+        ApiFeature.HtmlCommunityDescriptions -> true
       }
     null ->
       when (apiFeature) {
@@ -54,6 +57,7 @@ data class ApiInfo(
         ApiFeature.GetCommunitiesAll -> false
         ApiFeature.GetPostsByCursor -> false
         ApiFeature.ListByCursorRequired -> false
+        ApiFeature.HtmlCommunityDescriptions -> false
       }
   }
 }
