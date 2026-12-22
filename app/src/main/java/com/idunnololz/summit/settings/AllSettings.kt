@@ -1930,6 +1930,11 @@ class PeopleSettings @Inject constructor(
     context.getString(R.string.show_pronouns_if_available_desc),
     relatedKeys = listOf(KEY_SHOW_PRONOUNS_IF_AVAILABLE),
   )
+  val indicatePostsAndCommentsCreatedByCurrentUser = OnOffSettingItem(
+    null,
+    context.getString(R.string.indicate_posts_and_comments_created_by_current_user),
+    relatedKeys = listOf(KEY_INDICATE_CONTENT_FROM_CURRENT_USER),
+  )
 }
 
 class MiscSettings @Inject constructor(
@@ -2048,12 +2053,6 @@ class MiscSettings @Inject constructor(
       KEY_WARN_REPLY_TO_OLD_CONTENT,
       KEY_WARN_REPLY_TO_OLD_CONTENT_THRESHOLD_MS,
     ),
-  )
-
-  val indicatePostsAndCommentsCreatedByCurrentUser = OnOffSettingItem(
-    null,
-    context.getString(R.string.indicate_posts_and_comments_created_by_current_user),
-    relatedKeys = listOf(KEY_INDICATE_CONTENT_FROM_CURRENT_USER),
   )
 
   val saveDraftsAutomatically = OnOffSettingItem(

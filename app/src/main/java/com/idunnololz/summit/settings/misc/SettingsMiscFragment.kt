@@ -147,12 +147,6 @@ class SettingsMiscFragment :
           GlobalSettings.refresh(preferences)
         },
       ),
-      settings.indicatePostsAndCommentsCreatedByCurrentUser.asOnOffSwitch(
-        { preferences.indicatePostsAndCommentsCreatedByCurrentUser },
-        {
-          preferences.indicatePostsAndCommentsCreatedByCurrentUser = it
-        },
-      ),
       settings.saveDraftsAutomatically.asOnOffSwitch(
         { preferences.saveDraftsAutomatically },
         {

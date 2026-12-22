@@ -352,7 +352,7 @@ class LemmyHeaderHelper @AssistedInject constructor(
         )
       }
 
-      sb.appendPersonScore(postView.creator.id)
+      sb.appendPersonScore(postView.creator.id, isCurrentUser)
 
       sb.appendNewUserWarningIfNeeded(postHeaderInfo)
       sb.appendBotAccountTagIfNeeded(postView.creator)
@@ -719,7 +719,7 @@ class LemmyHeaderHelper @AssistedInject constructor(
       }
     }
 
-    sb.appendPersonScore(commentView.creator.id)
+    sb.appendPersonScore(commentView.creator.id, isCurrentUser)
 
     sb.appendNewUserWarningIfNeeded(commentHeaderInfo)
     sb.appendBotAccountTagIfNeeded(commentView.creator)
@@ -918,8 +918,11 @@ class LemmyHeaderHelper @AssistedInject constructor(
     append(" ")
   }
 
-  private fun SpannableStringBuilder.appendPersonScore(personId: Long) {
+  private fun SpannableStringBuilder.appendPersonScore(personId: Long, isCurrentUser: Boolean) {
     if (!preferences.showPerUserScores) {
+      return
+    }
+    if (isCurrentUser) {
       return
     }
 

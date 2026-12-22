@@ -209,13 +209,25 @@
             app:popExitAnim="@animator/fade_out"/>
         <action
             android:id="@+id/action_settingsFragment_to_settingsInboxFragment"
-            app:destination="@id/settingsInboxFragment" />
+            app:destination="@id/settingsInboxFragment"
+            app:enterAnim="@animator/slide_in"
+            app:exitAnim="@animator/fade_out"
+            app:popEnterAnim="@animator/fade_in"
+            app:popExitAnim="@animator/fade_out" />
         <action
             android:id="@+id/action_settingsFragment_to_settingsLocalTrackingEventsFragment"
-            app:destination="@id/settingsLocalTrackingEventsFragment" />
+            app:destination="@id/settingsLocalTrackingEventsFragment"
+            app:enterAnim="@animator/slide_in"
+            app:exitAnim="@animator/fade_out"
+            app:popEnterAnim="@animator/fade_in"
+            app:popExitAnim="@animator/fade_out" />
         <action
             android:id="@+id/action_settingsFragment_to_settingsPeopleFragment"
-            app:destination="@id/settingsPeopleFragment" />
+            app:destination="@id/settingsPeopleFragment"
+            app:enterAnim="@animator/slide_in"
+            app:exitAnim="@animator/fade_out"
+            app:popEnterAnim="@animator/fade_in"
+            app:popExitAnim="@animator/fade_out" />
     </fragment>
     <fragment
         android:id="@+id/settingAboutFragment"

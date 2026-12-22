@@ -40,6 +40,10 @@ class SettingsPeopleFragment :
         { preferences.showPronounsIfAvailable },
         { preferences.showPronounsIfAvailable = it },
       ),
+      settings.indicatePostsAndCommentsCreatedByCurrentUser.asOnOffSwitch(
+        { preferences.indicatePostsAndCommentsCreatedByCurrentUser },
+        { preferences.indicatePostsAndCommentsCreatedByCurrentUser = it },
+      ),
     )
   }
 
