@@ -263,7 +263,6 @@ class InboxFragment :
         PageType.Applications -> {
           binding.fab.visibility = View.GONE
         }
-
         PageType.Conversation -> error("unreachable")
         else -> {
           when (preferences.inboxFabAction) {

@@ -640,15 +640,17 @@ class AddOrEditPostFragment :
         showSearchBackPressedHandler.isEnabled = showSearch
       }
 
-      languagePicker.isVisible = false
+      languageTitle.isVisible = false
       languagePicker.isVisible = false
       saveLanguageAsDefault.isVisible = false
       viewModel.languageOptions.observe(viewLifecycleOwner) { languageOptions ->
         if (languageOptions.isNullOrEmpty()) {
+          languageTitle.isVisible = false
+          languagePicker.isVisible = false
           return@observe
         }
 
-        languagePicker.isVisible = true
+        languageTitle.isVisible = true
         languagePicker.isVisible = true
         val selectedLanguage = viewModel.languageId.value?.let { languageId ->
           languageOptions.firstOrNull { it.id == languageId }
