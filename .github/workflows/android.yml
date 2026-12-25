@@ -51,16 +51,45 @@ jobs:
         with:
           name: release.apk
           path: release.apk
+      - name: Fetch changelog post
+        run: |
+          file=app/src/main/java/com/idunnololz/summit/util/Changelog.kt
+          ref=$(sed -nE 's/^[[:space:]]*get\(\) = PostRef\("([a-zA-Z0-9.-]+)", ([0-9]+)\)$/\1 \2/p' "$file")
+          read -r host post_id <<< "$ref"
+          test -n "$post_id"
+          curl -fsS --retry 3 --max-time 30 "https://$host/api/v3/post?id=$post_id" |
+            jq -er '.post_view.post.body | strings | select(test("\\S"))' > "$RUNNER_TEMP/changelog.md"
+          for repo in "$GITHUB_REPOSITORY" idunnololz/summit-for-lemmy; do
+            notes="$RUNNER_TEMP/${repo##*/}.md"
+            if response=$(gh api "repos/$repo/releases/tags/$GITHUB_REF_NAME"); then
+              jq -j '.body // ""' <<< "$response" > "$notes"
+            else
+              jq -e '.status == "404"' <<< "$response" > /dev/null
+              : > "$notes"
+            fi
+            if ! grep -Fxq "<!-- changelog:$host/$post_id -->" "$notes"; then
+              if [[ -s "$notes" ]]; then
+                echo >> "$notes"
+                echo >> "$notes"
+              fi
+              cat "$RUNNER_TEMP/changelog.md" >> "$notes"
+              echo "<!-- changelog:$host/$post_id -->" >> "$notes"
+            fi
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
       - name: Release on Summit
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: release.apk
+          body_path: ${{ runner.temp }}/${{ github.event.repository.name }}.md
       - name: Release on Summit with Lemmy
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           repository: idunnololz/summit-for-lemmy
           token: ${{ secrets.GH_TOKEN }}
           files: release.apk
+          body_path: ${{ runner.temp }}/summit-for-lemmy.md
 
   create-fdroid-branch:
     runs-on: ubuntu-latest
