@@ -28,7 +28,6 @@
             android:focusable="false"/>
     </com.google.android.material.textfield.TextInputLayout>
 
-
     <Button
         android:id="@+id/save_language_as_default"
         android:text="@string/save_language_as_default"
