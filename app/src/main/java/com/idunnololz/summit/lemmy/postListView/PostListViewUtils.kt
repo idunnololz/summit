@@ -257,13 +257,18 @@ fun Fragment.showMorePostOptions(
       R.drawable.baseline_person_off_24,
     )
     addItemWithIcon(
+      R.id.block_poster_instance,
+      getString(R.string.block_poster_instance_format, postView.instance),
+      R.drawable.baseline_public_off_24,
+    )
+    addItemWithIcon(
       R.id.block_community,
       getString(R.string.block_this_community_format, postView.community.name),
       R.drawable.baseline_block_24,
     )
     addItemWithIcon(
-      R.id.block_instance,
-      getString(R.string.block_this_instance_format, postView.instance),
+      R.id.block_community_instance,
+      getString(R.string.block_community_instance_format, postView.community.instance),
       R.drawable.baseline_public_off_24,
     )
     addItemWithIcon(
@@ -385,7 +390,10 @@ fun Fragment.createPostActionHandler(
     R.id.pa_block_user -> {
       moreActionsHelper.blockPerson(postView.creator.id)
     }
-    R.id.block_instance -> {
+    R.id.block_poster_instance -> {
+      moreActionsHelper.blockInstance(postView.instance)
+    }
+    R.id.block_community_instance -> {
       moreActionsHelper.blockInstance(postView.community.instance_id)
     }
     R.id.pa_share -> {

@@ -1295,6 +1295,14 @@
     <string name="block_this_instance_format">Block this instance (%1$s)</string>
     <!-- Keep short. Button text. -->
     <string name="unblock_this_instance_format">Unblock this instance (%1$s)</string>
+    <!-- Keep short. Button text. -->
+    <string name="block_poster_instance_format">Block poster instance (%1$s)</string>
+    <!-- Keep short. Button text. -->
+    <string name="unblock_poster_instance_format">Unblock poster instance (%1$s)</string>
+    <!-- Keep short. Button text. -->
+    <string name="block_community_instance_format">Block community instance (%1$s)</string>
+    <!-- Keep short. Button text. -->
+    <string name="unblock_community_instance_format">Unblock community instance (%1$s)</string>
     <!-- Error text. -->
     <string name="error_unable_to_block_instance">Failed to block instance.</string>
     <!-- Error text. -->

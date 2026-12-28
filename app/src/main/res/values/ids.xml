@@ -333,4 +333,6 @@
     <item name="ca_create_comment_template" type="id" />
     <item name="check_ai_usage" type="id" />
     <item name="debug_window" type="id" />
+    <item name="block_poster_instance" type="id" />
+    <item name="block_community_instance" type="id" />
 </resources>
