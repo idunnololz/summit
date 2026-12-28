@@ -118,7 +118,7 @@ class SearchHomeFragment : BaseFragment<FragmentSearchHomeBinding>() {
 
   private val onNavigationItemReselectedListener =
     NavigationBarView.OnItemReselectedListener a@{
-      if (it.itemId == R.id.searchHomeFragment) {
+      if (it.itemId == R.id.search) {
         viewModel.showSearch.value = !(viewModel.showSearch.value ?: false)
       }
     }

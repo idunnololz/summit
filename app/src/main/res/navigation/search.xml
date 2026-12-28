@@ -7,7 +7,7 @@
     <fragment
         android:id="@+id/searchHomeFragment"
         android:name="com.idunnololz.summit.lemmy.search.SearchHomeFragment"
-        android:label="SearchHomeFragment" >
+        android:label="SearchHomeFragment">
         <argument
             android:name="show_home"
             app:argType="boolean"

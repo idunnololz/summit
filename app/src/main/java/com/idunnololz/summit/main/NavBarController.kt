@@ -24,6 +24,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavOptions
 import androidx.navigation.ui.NavigationUI
@@ -547,8 +548,16 @@ class NavBarController(
 
       if (onNavigationItemReselectedListeners.isEmpty()) {
         if (navController.currentDestination?.id != menuItem.itemId) {
-          navController.popBackStack(menuItem.itemId, false)
-//                    navController.navigate(menuItem.itemId)
+          val destination = navController.getBackStackEntry(menuItem.itemId).destination
+
+          if (destination is NavGraph) {
+            // If the destination is a NavGraph (eg. R.navigation.search), then popping up to it
+            // will also pop the first item from that NavGraph. This is not what we want
+            // so in the case of a NavGraph we need to pop 1 less.
+            navController.popBackStack(destination.startDestinationId, false)
+          } else {
+            navController.popBackStack(menuItem.itemId, false)
+          }
         }
       } else {
         onNavigationItemReselectedListeners.forEach {
