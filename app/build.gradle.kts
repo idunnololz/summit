@@ -21,8 +21,8 @@ android {
     applicationId = "com.idunnololz.summit"
     minSdk = 23
     targetSdk = 37
-    versionCode = 364
-    versionName = "1.89.3"
+    versionCode = 365
+    versionName = "1.89.4"
 
     buildConfigField(
       "String",
