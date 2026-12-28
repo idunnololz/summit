@@ -21,6 +21,7 @@ import com.idunnololz.summit.api.dto.lemmy.CommunityModeratorView
 import com.idunnololz.summit.api.dto.lemmy.CommunityResponse
 import com.idunnololz.summit.api.dto.lemmy.GetPersonMentionsResponse
 import com.idunnololz.summit.api.dto.lemmy.GetRepliesResponse
+import com.idunnololz.summit.api.dto.lemmy.Language
 import com.idunnololz.summit.api.dto.lemmy.InstanceBlockView as LemmyInstanceBlockView
 import com.idunnololz.summit.api.dto.lemmy.ListingType
 import com.idunnololz.summit.api.dto.lemmy.LoginResponse
@@ -89,6 +90,7 @@ import com.idunnololz.summit.api.dto.piefed.models.CommunityView
 import com.idunnololz.summit.api.dto.piefed.models.Instance
 import com.idunnololz.summit.api.dto.piefed.models.InstanceBlockView
 import com.idunnololz.summit.api.dto.piefed.models.InstanceWithoutFederationState
+import com.idunnololz.summit.api.dto.piefed.models.LanguageView
 import com.idunnololz.summit.api.dto.piefed.models.ListCommentLikesResponse
 import com.idunnololz.summit.api.dto.piefed.models.ListPostLikesResponse
 import com.idunnololz.summit.api.dto.piefed.models.LocalUser
@@ -1005,6 +1007,12 @@ internal fun PostLikeView.toVoteView() = VoteView(
   creator = creator.toPerson(),
   creator_banned_from_community = creatorBannedFromCommunity,
   score = score.toLong(),
+)
+
+internal fun LanguageView.toLanguage(): Language? = Language(
+  id = this.id ?: return null,
+  code = this.code ?: return null,
+  name = this.name ?: return null,
 )
 
 // internal fun PieFedModRemovePostView.toModRemovePostView(): ModRemovePostView =

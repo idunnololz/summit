@@ -20,6 +20,7 @@ import com.idunnololz.summit.api.converters.toEditPost
 import com.idunnololz.summit.api.converters.toGetPersonMentionsResponse
 import com.idunnololz.summit.api.converters.toGetRepliesResponse
 import com.idunnololz.summit.api.converters.toInstance
+import com.idunnololz.summit.api.converters.toLanguage
 import com.idunnololz.summit.api.converters.toListCommentLikesResponse
 import com.idunnololz.summit.api.converters.toListPostLikesResponse
 import com.idunnololz.summit.api.converters.toLoginResponse
@@ -163,6 +164,7 @@ import com.idunnololz.summit.api.dto.lemmy.TransferCommunity
 import com.idunnololz.summit.api.dto.piefed.GetComment
 import com.idunnololz.summit.api.dto.piefed.GetPrivateMessageConversation
 import com.idunnololz.summit.api.dto.piefed.models.CommentView
+import com.idunnololz.summit.api.dto.piefed.models.LanguageView
 import com.idunnololz.summit.api.dto.piefed.models.ListCommentsResponse
 import com.idunnololz.summit.api.dto.piefed.models.PutCommentReportResolveRequest
 import com.idunnololz.summit.api.dto.piefed.models.RegistrationApproveRequest
@@ -248,7 +250,7 @@ class PieFedApiAlphaAdapter(
       online = null,
       version = it.version,
       my_user = it.myUser?.toMyUserInfo(),
-      all_languages = listOf(),
+      all_languages = it.site.allLanguages?.mapNotNull { it.toLanguage() } ?: listOf(),
       discussion_languages = listOf(),
       taglines = listOf(),
       custom_emojis = listOf(),
