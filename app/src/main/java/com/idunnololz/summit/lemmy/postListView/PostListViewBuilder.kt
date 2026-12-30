@@ -1139,6 +1139,7 @@ class PostListViewBuilder @Inject constructor(
               rootView = itemView,
               imageView = imageView,
               imageUrl = urlToLoad,
+              thumbnailUrl = thumbnailImageUrl,
               preferFullSizeImage = preferFullSizeImages,
               imageViewWidth = postImageWidth,
               shouldBlur = !isRevealed && postView.shouldBlurItem(),
@@ -2072,9 +2073,11 @@ class PostListViewBuilder @Inject constructor(
     shouldBlur: Boolean,
     errorListener: TaskFailedListener?,
     force: Boolean,
+    thumbnailUrl: String? = null,
   ) {
     lemmyContentHelper.loadImageIntoImageView(
       imageUrl = imageUrl,
+      thumbnailUrl = thumbnailUrl,
       imageSizeKey = "postList:$imageUrl",
       fallbackUrl = null,
       contentMaxWidth = imageViewWidth,
