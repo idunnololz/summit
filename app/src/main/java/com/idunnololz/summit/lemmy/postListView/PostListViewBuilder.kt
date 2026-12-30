@@ -729,7 +729,7 @@ class PostListViewBuilder @Inject constructor(
       }
 
       val postType = postView.getType()
-      val hasThumbnail = thumbnailUrl != null && ContentUtils.isUrlImage(thumbnailUrl)
+      val hasThumbnail = thumbnailUrl != null
 
       if (rawBinding is ListingItemCardBinding ||
         rawBinding is ListingItemCard2Binding ||
@@ -1095,30 +1095,19 @@ class PostListViewBuilder @Inject constructor(
             null
           }
 
-          val imageUrl = thumbnailImageUrl ?: url
-
-          val backupImageUrl = if (imageUrl != url &&
-            url != null &&
-            ContentUtils.isUrlImage(url)
-          ) {
-            url
-          } else {
-            null
-          }
-
-          if (imageUrl == "default") {
+          if (url == "default") {
             showDefaultImage()
             return
           }
 
-          if (imageUrl.isNullOrBlank()) {
+          if (url.isNullOrBlank()) {
             imageView.visibility = View.GONE
             return
           }
 
-          val urlVideo = isUrlVideo(imageUrl)
+          val urlVideo = isUrlVideo(url)
 
-          if (!ContentUtils.isUrlImage(imageUrl) && !urlVideo) {
+          if (!ContentUtils.isUrlImage(url) && !urlVideo) {
             showDefaultImage()
             return
           }
@@ -1128,9 +1117,9 @@ class PostListViewBuilder @Inject constructor(
 
           fun loadImage(useBackupUrl: Boolean = false, force: Boolean = false) {
             val urlToLoad = if (useBackupUrl) {
-              backupImageUrl
+              null
             } else {
-              imageUrl
+              url
             }
 
             urlToLoad ?: return
@@ -1139,19 +1128,16 @@ class PostListViewBuilder @Inject constructor(
               rootView = itemView,
               imageView = imageView,
               imageUrl = urlToLoad,
+              thumbnailUrl = thumbnailImageUrl,
               preferFullSizeImage = preferFullSizeImages,
               imageViewWidth = postImageWidth,
               shouldBlur = !isRevealed && postView.shouldBlurItem(),
               errorListener = {
-                if (!useBackupUrl && backupImageUrl != null) {
-                  loadImage(true, force)
+                imageView.dispose()
+                if (isUrlVideo(urlToLoad)) {
+                  imageView.setImageDrawable(context.getVideoErrorDrawable())
                 } else {
-                  imageView.dispose()
-                  if (isUrlVideo(urlToLoad)) {
-                    imageView.setImageDrawable(context.getVideoErrorDrawable())
-                  } else {
-                    imageView.setImageDrawable(context.getImageErrorDrawable())
-                  }
+                  imageView.setImageDrawable(context.getImageErrorDrawable())
                 }
               },
               force = force,
@@ -1160,13 +1146,13 @@ class PostListViewBuilder @Inject constructor(
 
           fun showImageOrVideo(peek: Boolean) {
             if (urlVideo) {
-              onVideoClick(imageUrl, VideoType.Unknown, null)
+              onVideoClick(url, VideoType.Unknown, null)
             } else {
               onImageClick(
                 accountId,
                 postView,
                 imageView,
-                postView.getImageUrl(true) ?: imageUrl,
+                postView.getImageUrl(true) ?: url,
                 thumbnailUrl,
                 peek,
               )
@@ -1228,7 +1214,7 @@ class PostListViewBuilder @Inject constructor(
             }
           } else {
             imageView.setOnLongClickListener {
-              onLinkLongClick(accountId, imageUrl, null)
+              onLinkLongClick(accountId, url, null)
               true
             }
           }
@@ -2072,9 +2058,11 @@ class PostListViewBuilder @Inject constructor(
     shouldBlur: Boolean,
     errorListener: TaskFailedListener?,
     force: Boolean,
+    thumbnailUrl: String? = null,
   ) {
     lemmyContentHelper.loadImageIntoImageView(
       imageUrl = imageUrl,
+      thumbnailUrl = thumbnailUrl,
       imageSizeKey = "postList:$imageUrl",
       fallbackUrl = null,
       contentMaxWidth = imageViewWidth,

@@ -86,8 +86,6 @@ fun PostView.getVideoInfo(embedded: Boolean = false): VideoSizeHint? {
     } else {
       null
     }
-  } else if (isUrlVideo(post.thumbnail_url ?: "")) {
-    post.thumbnail_url
   } else if (isUrlVideo(post.url ?: "")) {
     post.url
   } else {

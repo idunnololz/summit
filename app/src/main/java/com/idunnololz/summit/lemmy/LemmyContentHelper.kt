@@ -748,7 +748,7 @@ class LemmyContentHelper(
     offlineManager.cancelFetch(imageView)
 
     val thumbnailCached = thumbnailUrl != null &&
-      isUrlImage(thumbnailUrl) &&
+//      isUrlImage(thumbnailUrl) &&
       offlineManager.isUrlCached(thumbnailUrl)
     val imageCached = isUrlImage(imageUrl) &&
       offlineManager.isUrlCached(imageUrl)
@@ -851,6 +851,7 @@ class LemmyContentHelper(
             if (imageUrl != fallbackUrl && fallbackUrl != null) {
               loadImageIntoImageView(
                 imageUrl = fallbackUrl,
+                thumbnailUrl = thumbnailUrl,
                 imageSizeKey = imageSizeKey,
                 fallbackUrl = fallbackUrl,
                 contentMaxWidth = contentMaxWidth,
